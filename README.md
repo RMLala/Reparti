@@ -1,1 +1,62 @@
-# Reparti
+# Réparti — Gestion des charges locatives
+
+Application web autonome de gestion et de répartition des factures JIRAMA entre deux logements (RDC et 1er étage).
+
+**Version source : 1.6.0**  
+**Technologie :** HTML5, CSS3 et JavaScript natif.  
+**Dépendances externes :** aucune.
+
+## Fonctionnalités présentes dans cette version
+
+- Tableau de bord des périodes, montants et consommations.
+- Saisie des factures d'électricité et d'eau avec périodes de facturation distinctes.
+- Répartition de l'électricité à partir du compteur général et des sous-compteurs.
+- Gestion du cas où le relevé du sous-compteur du 1er étage est indisponible.
+- Répartition de l'eau selon les effectifs et les événements de présence/absence.
+- Historique des périodes et des paiements.
+- Références de paiement séparées pour l'électricité et l'eau.
+- Génération et téléchargement d'un décompte partageable (PNG), avec partage natif lorsque le navigateur le permet.
+- Export et restauration des données au format JSON.
+- Paramétrage des libellés des logements.
+- Interface responsive pour ordinateur, tablette et mobile.
+
+## Démarrage local
+
+1. Télécharger ou cloner ce dépôt.
+2. Ouvrir `index.html` dans un navigateur récent (Chrome ou Edge recommandé).
+3. Aucune installation, compilation ou commande npm n'est nécessaire.
+
+## Publication avec GitHub Pages
+
+1. Dans le dépôt GitHub, ouvrir **Settings → Pages**.
+2. Dans **Build and deployment**, choisir **Deploy from a branch**.
+3. Sélectionner la branche principale (`main`) et le dossier `/(root)`.
+4. Enregistrer. GitHub Pages publiera automatiquement `index.html`.
+
+## Stockage et sauvegardes
+
+- Les données métier sont stockées dans le `localStorage` du navigateur et du profil utilisateur courant.
+- Les données ne sont pas automatiquement partagées entre appareils ou navigateurs.
+- Utiliser régulièrement l'export JSON depuis l'application et conserver les sauvegardes dans un emplacement sûr.
+- La suppression des données locales ou le changement de profil/navigateur peut rendre l'historique inaccessible si aucune sauvegarde n'a été exportée.
+- Le dépôt GitHub contient le code source, pas les données personnelles enregistrées dans le navigateur.
+
+## Structure du dépôt
+
+```text
+Reparti/
+├── index.html       # Application complète (HTML + CSS + JavaScript)
+├── README.md        # Présentation et instructions
+├── CHANGELOG.md     # Historique des versions du dépôt
+└── .gitignore       # Fichiers locaux à ne pas versionner
+```
+
+## Limites techniques connues
+
+Cette version est une application locale mono-utilisateur : elle ne comporte ni backend, ni authentification serveur, ni synchronisation cloud ou multi-utilisateur. GitHub Pages héberge les fichiers statiques mais ne fournit pas ces services.
+
+Le partage natif de fichiers et l'accès au sélecteur de dossiers dépendent des capacités et des permissions du navigateur. L'export JSON reste la solution de sauvegarde portable.
+
+## Source
+
+Le fichier `index.html` reprend la source Réparti v1.6.0 fournie pour ce projet. Les règles de calcul et les fonctionnalités métier n'ont pas été réécrites dans le cadre de la préparation du dépôt.

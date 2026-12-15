@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Réparti — Gestion des charges locatives</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172235;--muted:#718096;--line:#e5ebf3;--nav:#111c2e;--blue:#4263eb;--cyan:#13a8a8;--green:#15966b;--amber:#d68b16;--red:#d84d5b;--shadow:0 10px 30px rgba(22,38,65,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:var(--nav);color:#eaf0fb;padding:25px 17px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5878ff,#13b8b0);display:grid;place-items:center;font-weight:900;font-size:18px}.brand strong{font-size:16px;letter-spacing:.2px}.brand small{display:block;color:#92a3bd;font-size:11px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#aebbd0;text-align:left;padding:12px 13px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#23324b;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.side-note{margin-top:auto;padding:14px;border:1px solid #2b3a52;border-radius:12px;color:#aebbd0;font-size:12px}.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.topbar .crumb{color:var(--muted);font-size:12px}.topbar strong{display:block;font-size:16px}.top-actions{display:flex;align-items:center;gap:10px}.pill{padding:7px 11px;background:#eef3ff;color:#3e5ed8;border-radius:30px;font-size:12px;font-weight:700}.content{padding:28px 30px 45px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.pagehead h1{font-size:25px;margin:0 0 5px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:13px}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:9px;font-weight:650;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.dark{background:#172235;color:white;border-color:#172235}.btn.danger{color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.kpis>.card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:142px;padding:18px 18px 16px}.kpi-icon{position:absolute;right:16px;top:16px;float:none}.kpi-label{display:block;min-height:34px;max-width:calc(100% - 46px);line-height:1.4}.kpi-value{margin:8px 0 4px;line-height:1.15;white-space:nowrap}.kpi-foot{margin-top:auto;line-height:1.35;min-height:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:20px;min-width:0;overflow:hidden}.kpi-label{color:var(--muted);font-size:12px;font-weight:600}.kpi-value{font-size:25px;font-weight:800;letter-spacing:-.8px;margin:7px 0 3px}.kpi-foot{color:var(--muted);font-size:11px}.kpi-icon{float:right;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#eef2ff;color:var(--blue);font-size:17px}.two{grid-template-columns:1.25fr .75fr}.section-title{font-size:15px;font-weight:750;margin:0 0 14px}.chart-wrap{height:230px;position:relative}.chart-wrap canvas{width:100%;height:100%}.legend{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:var(--muted);font-size:11px;font-weight:700;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #eff2f7;font-size:12px}tr:last-child td{border-bottom:0}.right{text-align:right}.status{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:750}.status.paid{background:#e7f7ef;color:#12845d}.status.pending{background:#fff5df;color:#a86d08}.muted{color:var(--muted)}.hidden{display:none!important}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.field{min-width:0}.field label{line-height:1.35}.field input,.field select,.field textarea{min-width:0;max-width:100%}.tenant-card,.calc-box{min-width:0;overflow-wrap:anywhere}.field{display:grid;gap:6px}.field label{font-size:12px;color:#536176;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ef;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#7890ff;box-shadow:0 0 0 3px #4263eb18}.field small{color:var(--muted);font-size:10px}.form-section{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}.form-section h3{font-size:13px;margin:0 0 13px}.hint{background:#f0f5ff;border:1px solid #dce7ff;color:#435a91;border-radius:10px;padding:12px;font-size:12px;margin:13px 0}.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.calc-box{background:#f7f9fc;border-radius:10px;padding:12px}.calc-box span{display:block;color:var(--muted);font-size:10px}.calc-box strong{display:block;font-size:16px;margin-top:4px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}.tenant-card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;min-width:0}.tenant-card h4{margin:0 0 12px;font-size:13px}.tenant-card .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;flex:1}.tenant-card .field label{min-height:32px;display:flex;align-items:flex-end}.tenant-card .field small{min-height:30px;line-height:1.4}.preview{background:#f8fafc;border:1px dashed #cbd5e1;padding:14px;border-radius:12px;margin-top:15px}.preview strong{font-size:14px}.empty{text-align:center;color:var(--muted);padding:34px 12px}.empty b{display:block;color:var(--ink);margin-bottom:5px}.toast{position:fixed;right:20px;bottom:20px;background:#172235;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:20;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.period-card{display:flex;justify-content:space-between;align-items:center;gap:12px}.period-card h3{margin:0;font-size:14px}.period-card p{margin:4px 0 0;color:var(--muted);font-size:11px}.barline{height:7px;background:#edf1f7;border-radius:10px;overflow:hidden;margin-top:8px}.barline i{display:block;height:100%;border-radius:10px}.share-preview{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:22px;max-width:900px;color:#172235;box-shadow:0 8px 28px #17223512}.share-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:13px}.share-head h3{margin:0;font-size:19px;letter-spacing:.2px}.share-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.share-column{border:1px solid #d8e0eb;border-radius:12px;padding:16px;min-width:0;background:#fbfcfe}.share-column h4{margin:0 0 8px}.amount-line{display:block;font-size:18px;font-weight:850;color:#172235;margin-top:5px}.error-note{background:#fff1f0;color:#a12820;border:1px solid #ffc9c4;padding:10px;border-radius:8px;margin-top:10px;font-size:12px}.share-total{font-size:24px;font-weight:900;margin-top:14px;padding-top:10px;border-top:1px solid #dce4ef;color:#172235}.bill-summary{margin:16px 0 18px;padding:16px 18px;border:2px solid #4263eb;border-left-width:7px;border-radius:12px;background:#eef3ff}.bill-summary h4{margin:0 0 10px;font-size:14px;color:#2446b8}.bill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bill-item{background:#fff;border:1px solid #d9e2f4;border-radius:9px;padding:12px}.bill-item strong{display:block;font-size:17px;margin:4px 0}.bill-item small{color:#536176;line-height:1.45}.calc-detail{margin-top:12px;padding:12px;background:#f2f6fb;border-radius:9px;font-size:12px;line-height:1.6}.calc-detail b{color:#172235}.footer-note{font-size:10px;color:var(--muted);margin-top:12px}.mobile-menu{display:none}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:-260px;top:0;bottom:0;width:245px;transition:.2s}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.content{padding:22px 18px}.topbar{padding:0 18px}}
+@media(max-width:600px){.form-grid,.split{grid-template-columns:minmax(0,1fr)}.tenant-card .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{height:62px}.pagehead{flex-direction:column}.pagehead h1{font-size:22px}.kpis{gap:9px}.kpis>.card{min-height:130px;padding:14px}.kpi-icon{right:12px;top:12px}.card{padding:14px}.kpi-value{font-size:21px}.form-grid,.split,.share-columns{grid-template-columns:1fr}.tenant-card .form-grid{grid-template-columns:1fr 1fr}.tenant-card .field label{min-height:34px}.bill-grid{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}.top-actions .pill{display:none}.content{padding:18px 12px 35px}}
+.version-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eef2ff;color:#4056b5;font-size:11px;font-weight:800;white-space:nowrap}
+.avg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.history-filters{margin-bottom:14px}.history-filters .form-grid{grid-template-columns:2fr 1fr 1fr 1fr 1.2fr}
+.history-filters .actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+@media(max-width:850px){.history-filters .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.avg-grid,.history-filters .form-grid{grid-template-columns:minmax(0,1fr)}.top-actions{flex-wrap:wrap;justify-content:flex-end}}
+.event-entry{margin:14px 0}.event-list{display:grid;gap:7px;margin-top:8px}.event-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:9px;font-size:12px}.event-row b{display:block}.dashboard-filters{margin-bottom:14px}.dashboard-filters .form-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.dashboard-filters .actions{display:flex;justify-content:space-between;margin-top:10px}@media(max-width:700px){.dashboard-filters .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.dashboard-filters .form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">R</div><div><strong>RÉPARTI</strong><small>Charges locatives</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Vue d'ensemble</button>
+  <button data-page="new"><span class="ico">＋</span>Nouvelle période</button>
+  <button data-page="history"><span class="ico">◷</span>Historique & paiements</button>
+  <button data-page="share"><span class="ico">▤</span>Décompte WhatsApp</button>
+  <button data-page="settings"><span class="ico">⚙</span>Paramètres</button>
+ </nav>
+ <div class="side-note">Données enregistrées sur cet appareil.<br><br><b>Conseil :</b> exportez régulièrement une sauvegarde JSON pour conserver vos historiques.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn small mobile-menu" id="menuBtn">☰</button><div><div class="crumb">GESTION IMMOBILIÈRE / CHARGES · RÉPARTI v1.6.0</div><strong id="topTitle">Vue d'ensemble</strong></div></div><div class="top-actions"><span class="pill">2 logements · RDC & 1er étage</span><span class="version-pill">Réparti v1.6.0</span><span class="muted" id="today"></span></div></header>
+ <div class="content">
+  <section id="page-dashboard">
+   <div class="pagehead"><div><h1>Vue d'ensemble</h1><div class="sub">Suivez les consommations, répartitions et paiements des deux locataires.</div></div><button class="btn primary" onclick="showPage('new')">＋ Saisir une facture</button></div>
+   <div class="card dashboard-filters"><div class="form-grid">
+    <div class="field"><label>Du</label><input id="dashFrom" type="date"></div>
+    <div class="field"><label>Au</label><input id="dashTo" type="date"></div>
+    <div class="field"><label>Facture</label><select id="dashType"><option value="all">Électricité + Eau</option><option value="elec">Électricité</option><option value="water">Eau</option></select></div>
+    <div class="field"><label>Période enregistrée</label><select id="dashPeriod"><option value="all">Toutes les périodes</option></select></div>
+   </div><div class="actions"><button class="btn" id="clearDashFilters">Effacer les filtres</button><span class="muted" id="dashCount"></span></div></div>
+   <div class="grid kpis">
+    <div class="card"><span class="kpi-icon">⚡</span><div class="kpi-label">Électricité — dernière période</div><div class="kpi-value" id="kElec">—</div><div class="kpi-foot" id="kElecFoot">Aucune période enregistrée</div></div>
+    <div class="card"><span class="kpi-icon">💧</span><div class="kpi-label">Eau — dernière période</div><div class="kpi-value" id="kWater">—</div><div class="kpi-foot" id="kWaterFoot">Aucune période enregistrée</div></div>
+    <div class="card"><span class="kpi-icon">◉</span><div class="kpi-label">Total à répartir</div><div class="kpi-value" id="kTotal">0 Ar</div><div class="kpi-foot">Dernière période saisie</div></div>
+    <div class="card"><span class="kpi-icon">✓</span><div class="kpi-label">Paiements enregistrés</div><div class="kpi-value" id="kPaid">0 / 0</div><div class="kpi-foot">Références de paiement renseignées</div></div>
+   </div>
+   <div class="grid two">
+    <div class="card"><h3 class="section-title">Évolution des montants par période</h3><div class="chart-wrap"><canvas id="historyChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#4263eb"></i>RDC</span><span><i class="dot" style="background:#13a8a8"></i>1er étage</span></div></div>
+    <div class="grid avg-grid">
+    <div class="card"><div class="kpi-label">Consommation moyenne électricité — RDC</div><div class="kpi-value" id="avgRdc">—</div><div class="kpi-foot" id="avgRdcFoot">Moyenne par période enregistrée</div></div>
+    <div class="card"><div class="kpi-label">Consommation moyenne électricité — 1er étage</div><div class="kpi-value" id="avgUp">—</div><div class="kpi-foot" id="avgUpFoot">Moyenne par période enregistrée</div></div>
+   </div>
+   <div class="card"><h3 class="section-title">Dernière répartition</h3><div id="lastSplit"><div class="empty"><b>Aucune donnée</b>Ajoutez votre première facture pour afficher la répartition.</div></div></div>
+   </div>
+   <div class="card" style="margin-top:16px"><h3 class="section-title">Périodes récentes</h3><div class="table-wrap" id="recentTable"></div></div>
+  </section>
+
+  <section id="page-new" class="hidden">
+   <div class="pagehead"><div><h1>Nouvelle période de facturation</h1><div class="sub">Saisissez les index JIRAMA et les paramètres de répartition de l'eau.</div></div><button class="btn" onclick="showPage('history')">Voir l'historique</button></div>
+   <div class="card">
+    <div class="form-grid">
+     <div class="field"><label>Libellé de la facture *</label><input id="periodName" value="Janvier 2027" placeholder="Ex. Janvier 2027"></div>
+     <div class="field"><label>Montant facture électricité (Ar) *</label><input type="number" min="0" id="elecAmount" value="70000"></div>
+     <div class="field"><label>Montant facture eau (Ar)</label><input type="number" min="0" id="waterAmount" value="0"></div>
+    </div>
+    <div class="form-section"><h3>⚡ ÉLECTRICITÉ — compteur général JIRAMA</h3>
+     <div class="form-grid">
+      <div class="field"><label>Référence facture électricité JIRAMA</label><input id="elecInvoiceRef" placeholder="N° facture électricité"></div>
+      <div class="field"><label>Début de facturation électricité *</label><input type="date" id="elecDateFrom" value="2026-11-16"></div>
+      <div class="field"><label>Fin de facturation électricité *</label><input type="date" id="elecDateTo" value="2026-12-08"></div>
+      <div class="field"><label>Ancien index général (kWh) *</label><input type="number" min="0" step=".01" id="mainOld" value="8490"></div>
+      <div class="field"><label>Nouvel index général (kWh) *</label><input type="number" min="0" step=".01" id="mainNew" value="8715"></div>
+     </div>
+     <div class="hint">Si les deux sous-compteurs sont relevés, l'écart entre leur somme et la consommation générale est partagé à 50/50. Si le 1er étage n'a pas de relevé, le RDC conserve sa consommation mesurée et le solde du compteur général est attribué provisoirement au 1er étage : aucun écart n'est partagé.</div>
+     <div class="split">
+      <div class="tenant-card"><h4>🏠 RDC</h4><div class="form-grid">
+       <div class="field"><label>Ancien index *</label><input type="number" min="0" step=".01" id="rdcOld" value="3686"></div>
+       <div class="field"><label>Nouvel index *</label><input type="number" min="0" step=".01" id="rdcNew" value="3765"></div>
+      </div></div>
+      <div class="tenant-card"><h4>🏢 1er étage</h4><div class="form-grid">
+       <div class="field"><label>Ancien index</label><input type="number" min="0" step=".01" id="upOld" placeholder="Non relevé"></div>
+       <div class="field"><label>Nouvel index</label><input type="number" min="0" step=".01" id="upNew" placeholder="Non relevé"></div>
+      </div><small class="muted">Laissez les deux champs vides si aucun relevé n'est disponible. À la prochaine période, saisissez les index réels.</small></div>
+     </div>
+     <div id="elecPreview" class="preview"></div>
+    </div>
+    <div class="form-section"><h3>💧 EAU — répartition selon le nombre de personnes</h3>
+     <div class="form-grid">
+      <div class="field"><label>Référence facture eau JIRAMA</label><input id="waterInvoiceRef" placeholder="N° facture eau"></div>
+      <div class="field"><label>Début de facturation eau *</label><input type="date" id="waterDateFrom" value="2026-11-16"></div>
+      <div class="field"><label>Fin de facturation eau *</label><input type="date" id="waterDateTo" value="2026-12-08"></div>
+     </div>
+     <div class="hint">Base : 6 personnes au RDC et 4 au 1er étage. Ajoutez chaque invité ou absence avec ses dates exactes. Seuls les jours compris dans la période de facturation JIRAMA Eau sont retenus. La date de fin est exclusive : du 1er au 6 = 5 jours.</div>
+     <div class="split">
+      <div class="tenant-card"><h4>🏠 RDC</h4><div class="form-grid">
+       <div class="field"><label>Personnes habituelles</label><input type="number" min="0" id="rdcPeople" value="6"></div>
+       <div class="field"><label>Invités / absences</label><div id="rdcEvents" class="event-list"></div></div>
+      </div></div>
+      <div class="tenant-card"><h4>🏢 1er étage</h4><div class="form-grid">
+       <div class="field"><label>Personnes habituelles</label><input type="number" min="0" id="upPeople" value="4"></div>
+       <div class="field"><label>Invités / absences</label><div id="upEvents" class="event-list"></div></div>
+      </div></div>
+     </div>
+     <div class="tenant-card event-entry">
+      <h4>＋ Ajouter un événement de présence</h4>
+      <div class="form-grid">
+       <div class="field"><label>Logement</label><select id="eventTenant"><option value="rdc">RDC</option><option value="up">1er étage</option></select></div>
+       <div class="field"><label>Événement</label><select id="eventType"><option value="guest">Invité(s)</option><option value="away">Vacances / absence</option></select></div>
+       <div class="field"><label>Nombre de personnes</label><input id="eventPeople" type="number" min="1" step="1" value="1"></div>
+       <div class="field"><label>Date de début</label><input id="eventFrom" type="date"></div>
+       <div class="field"><label>Date de fin (départ / retour)</label><input id="eventTo" type="date"></div>
+       <div class="field"><label>Note</label><input id="eventNote" type="text" placeholder="Facultatif"></div>
+      </div>
+      <div class="actions"><button class="btn primary" id="addEvent" type="button">Ajouter</button><span class="muted">Les jours retenus sont calculés sur les dates de la facture JIRAMA Eau.</span></div>
+     </div>
+     <div id="waterPreview" class="preview"></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="savePeriod">Enregistrer la période</button><button class="btn" id="resetForm">Nouvelle période / réinitialiser</button></div>
+   </div>
+  </section>
+
+  <section id="page-history" class="hidden">
+   <div class="pagehead"><div><h1>Historique & paiements</h1><div class="sub">Retrouvez les décomptes archivés et renseignez les références de règlement.</div></div><button class="btn primary" onclick="showPage('new')">＋ Nouvelle période</button></div>
+   <div class="card history-filters">
+    <div class="form-grid">
+     <div class="field"><label>Recherche avancée</label><input id="historySearch" type="search" placeholder="Période, facture, référence de paiement…"></div>
+     <div class="field"><label>Facture concernée</label><select id="historyType"><option value="all">Toutes les factures</option><option value="elec">Électricité</option><option value="water">Eau</option></select></div>
+     <div class="field"><label>Du</label><input type="date" id="historyFrom"></div>
+     <div class="field"><label>Au</label><input type="date" id="historyTo"></div>
+     <div class="field"><label>Trier par</label><select id="historySort"><option value="newest">Plus récent</option><option value="oldest">Plus ancien</option><option value="name">Libellé A–Z</option><option value="amountDesc">Montant décroissant</option><option value="amountAsc">Montant croissant</option><option value="elecDesc">Consommation décroissante</option></select></div>
+    </div>
+    <div class="actions"><button class="btn" id="clearHistoryFilters">Effacer les filtres</button><span class="muted" id="historyCount"></span></div>
+   </div>
+   <div class="card"><div class="table-wrap" id="historyTable"></div></div>
+  </section>
+
+  <section id="page-share" class="hidden">
+   <div class="pagehead"><div><h1>Décompte à partager</h1><div class="sub">Générez une image côte à côte pour envoyer le détail aux locataires sur WhatsApp.</div></div></div>
+   <div class="card">
+    <div class="form-grid"><div class="field"><label>Période à partager</label><select id="sharePeriod"></select></div><div class="field"><label>Inclure les références de paiement</label><select id="shareRefs"><option value="yes">Oui</option><option value="no">Non</option></select></div></div>
+    <div class="actions"><button class="btn primary" id="makeShare">Générer l'image du décompte</button><button class="btn" id="downloadShare" disabled>Télécharger PNG</button><button class="btn" id="nativeShare" disabled>Partager…</button></div>
+    <div id="shareArea" style="margin-top:18px"></div>
+    <div class="footer-note">L'image est générée localement dans votre navigateur. Le bouton Partager utilise le partage natif de l'appareil lorsqu'il est disponible ; sinon, téléchargez l'image puis joignez-la dans WhatsApp.</div>
+   </div>
+  </section>
+
+  <section id="page-settings" class="hidden">
+   <div class="pagehead"><div><h1>Paramètres & sauvegarde</h1><div class="sub">Personnalisez les noms des logements et sécurisez vos données.</div></div></div>
+   <div class="card">
+    <h3 class="section-title">Noms des logements</h3><div class="form-grid">
+     <div class="field"><label>Logement 1</label><input id="nameRdc" value="RDC"></div><div class="field"><label>Logement 2</label><input id="nameUp" value="1er étage"></div>
+    </div><div class="actions"><button class="btn primary" id="saveSettings">Enregistrer les paramètres</button></div>
+    <div class="form-section"><h3>Sauvegarde des données</h3><p class="sub">Exportez toutes les périodes, index, calculs et références de paiement. Le fichier JSON peut être réimporté sur un autre appareil.</p><div class="actions"><button class="btn" id="exportJson">↓ Exporter sauvegarde JSON</button><label class="btn" for="importJson">↑ Restaurer sauvegarde JSON</label><input type="file" id="importJson" accept=".json,application/json" class="hidden"><button class="btn danger" id="clearData">Réinitialiser toutes les données</button></div></div>
+    <div class="form-section"><h3>Règles de calcul</h3><ul class="sub"><li>Électricité : consommation des sous-compteurs + partage égal de l'écart avec le compteur général.</li><li>Montant électricité : réparti au prorata des kWh attribués à chaque logement.</li><li>Eau : prorata des effectifs équivalents corrigés des jours réels de présence et d'absence.</li><li>Arrondis : montants en Ariary entiers ; le dernier logement reçoit le reliquat d'arrondi pour garantir le total exact.</li></ul></div>
+   </div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='reparti_locatif_v1';
+let db=load(), currentShareBlob=null, editingId=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{periods:[],settings:{rdc:'RDC',up:'1er étage'}}}catch(e){return{periods:[],settings:{rdc:'RDC',up:'1er étage'}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function money(n){return Math.round(Number(n)||0).toLocaleString('fr-FR')+' Ar'}
+function num(id){const v=$(id).value.trim();return v===''?null:Number(v)}
+function fmt(n,d=1){return Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:d})}
+function dateFmt(s){if(!s)return'—';return new Date(s+'T00:00:00').toLocaleDateString('fr-FR')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function showPage(p){if(p==='new'&&!editingId)startNewPeriod();document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('topTitle').textContent=({dashboard:'Vue d’ensemble',new:'Nouvelle période',history:'Historique & paiements',share:'Décompte WhatsApp',settings:'Paramètres'})[p];$('sidebar').classList.remove('open');if(p==='dashboard')renderDashboard();if(p==='history')renderHistory();if(p==='share')fillShare()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('today').textContent=new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});
+let temporaryEvents={rdc:[],up:[]};
+function daysBetween(a,b){return Math.max(0,Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000));}
+function overlapDays(a,b,c,d){const start=a>c?a:c,end=b<d?b:d;return start<end?daysBetween(start,end):0;}
+function countEventDays(ev){const a=$('waterDateFrom').value,b=$('waterDateTo').value;return a&&b?overlapDays(ev.from,ev.to,a,b):0;}
+function eventAdjustment(side){return temporaryEvents[side].reduce((n,e)=>n+(e.type==='guest'?1:-1)*e.people*countEventDays(e),0);}
+function renderEvents(){for(const side of ['rdc','up']){const el=$(side+'Events');el.innerHTML=temporaryEvents[side].length?temporaryEvents[side].map((e,i)=>`<div class="event-row"><div><b>${e.type==='guest'?'Invité(s)':'Vacances / absence'} · ${e.people} pers. · ${countEventDays(e)} jour(s)</b>${dateFmt(e.from)} → ${dateFmt(e.to)}${e.note?' · '+esc(e.note):''}</div><button class="btn small danger" type="button" onclick="removeTemporaryEvent('${side}',${i})">Retirer</button></div>`).join(''):'<span class="muted">Aucun événement saisi.</span>';}}
+window.removeTemporaryEvent=(side,i)=>{temporaryEvents[side].splice(i,1);renderEvents();preview()};
+$('addEvent').onclick=()=>{const side=$('eventTenant').value,type=$('eventType').value,people=Math.max(1,Math.floor(Number($('eventPeople').value)||1)),from=$('eventFrom').value,to=$('eventTo').value;if(!from||!to||to<=from){toast('Dates invalides : la date de fin doit être postérieure à la date de début.');return}if(!overlapDays(from,to,$('waterDateFrom').value||from,$('waterDateTo').value||to)){toast('Cet événement est hors de la période de facturation eau.');return}temporaryEvents[side].push({type,people,from,to,note:$('eventNote').value.trim()});$('eventFrom').value='';$('eventTo').value='';$('eventNote').value='';$('eventPeople').value=1;renderEvents();preview()};
+function calc(){
+ const mainOld=num('mainOld'),mainNew=num('mainNew'),rOld=num('rdcOld'),rNew=num('rdcNew'),uOld=num('upOld'),uNew=num('upNew');
+ let total=(mainOld!=null&&mainNew!=null)?mainNew-mainOld:null;
+ let r=(rOld!=null&&rNew!=null)?rNew-rOld:null;
+ let u=(uOld!=null&&uNew!=null)?uNew-uOld:null;
+ let hasU=u!==null,valid=total!==null&&r!==null&&total>=0&&r>=0&&(!hasU||u>=0);
+ let gap=valid?total-r-(hasU?u:0):0;
+ let ar=valid?(hasU?r+gap/2:r):0,au=valid?(hasU?u+gap/2:total-r):0;
+ const amount=Number($('elecAmount').value)||0,sum=ar+au;
+ let er=sum>0?Math.round(amount*ar/sum):0,eu=sum>0?amount-er:0;
+ let waterDays=1;
+ if($('waterDateFrom').value&&$('waterDateTo').value){
+   waterDays=Math.max(1,Math.round((new Date($('waterDateTo').value+'T00:00:00')-new Date($('waterDateFrom').value+'T00:00:00'))/86400000));
+ }
+ const rdcBase=Math.max(0,Number($('rdcPeople').value)||0),upBase=Math.max(0,Number($('upPeople').value)||0);
+ const rdcAdjustment=eventAdjustment('rdc'),upAdjustment=eventAdjustment('up');
+ let rp=Math.max(0,rdcBase+rdcAdjustment/waterDays),up=Math.max(0,upBase+upAdjustment/waterDays);
+ let peopleTotal=rp+up,wa=Number($('waterAmount').value)||0;
+ let wr=peopleTotal?Math.round(wa*rp/peopleTotal):0,wu=peopleTotal?wa-wr:0;
+ return{total,r,u,hasU,gap,ar,au,er,eu,rdcCount:rp,upCount:up,peopleTotal,waterDays,rdcAdjustment,upAdjustment,wa,wr,wu,valid};
+}
+function preview(){
+ renderEvents();
+ const c=calc(),mainOld=num('mainOld'),mainNew=num('mainNew'),rOld=num('rdcOld'),rNew=num('rdcNew'),uOld=num('upOld'),uNew=num('upNew');
+ const amount=Number($('elecAmount').value)||0,waterAmount=Number($('waterAmount').value)||0;
+ const gapWarn=c.valid&&c.gap<-.001?'<div class="error-note">Attention : la somme des sous-compteurs dépasse la consommation générale. Vérifiez les index.</div>':'';
+ const elecMode=c.hasU?'Écart partagé à 50/50 car les deux sous-compteurs sont relevés.':'Sous-compteur du 1er étage absent : son solde est calculé par différence, sans partager l’écart.';
+ $('elecPreview').innerHTML=c.valid?`
+ <div class="calc-grid">
+ <div class="calc-box"><span>JIRAMA — index général</span><strong>${fmt(mainOld)} → ${fmt(mainNew)}</strong><small>${fmt(c.total)} kWh consommés</small></div>
+ <div class="calc-box"><span>Sous-compteur RDC</span><strong>${fmt(rOld)} → ${fmt(rNew)}</strong><small>${fmt(c.r)} kWh mesurés</small></div>
+ <div class="calc-box"><span>Sous-compteur 1er étage</span><strong>${c.hasU?fmt(uOld)+' → '+fmt(uNew):'Non relevé'}</strong><small>${c.hasU?fmt(c.u)+' kWh mesurés':'En attente du relevé'}</small></div>
+ </div>
+ <div class="calc-detail"><b>Calcul de l'écart :</b> ${fmt(c.total)} − ${fmt(c.r)} ${c.hasU?'− '+fmt(c.u):''} = <b>${fmt(c.gap)} kWh</b>.<br><b>${elecMode}</b><br>
+ Consommation retenue RDC : ${fmt(c.ar)} kWh · Consommation retenue 1er étage : ${fmt(c.au)} kWh.<br>
+ <b>Calcul du montant :</b> Facture ${money(amount)} × consommation attribuée ÷ ${fmt(c.total)} kWh.</div>
+ <div class="calc-grid">
+ <div class="calc-box"><span>À payer — RDC</span><strong>${money(c.er)}</strong><small>${fmt(c.ar)} ÷ ${fmt(c.total)} × ${money(amount)}</small></div>
+ <div class="calc-box"><span>À payer — 1er étage</span><strong>${money(c.eu)}</strong><small>${fmt(c.au)} ÷ ${fmt(c.total)} × ${money(amount)}</small></div>
+ <div class="calc-box"><span>Total réparti</span><strong>${money(c.er+c.eu)}</strong><small>Doit égaler la facture</small></div>
+ </div>${gapWarn}`:'Renseignez les index généraux et le sous-compteur RDC pour calculer la répartition.';
+ const wt=c.peopleTotal,pctR=wt?100*c.rdcCount/wt:0,pctU=wt?100*c.upCount/wt:0;
+ const rdcAdjEq=c.rdcAdjustment/c.waterDays,upAdjEq=c.upAdjustment/c.waterDays;
+ $('waterPreview').innerHTML=`<div class="calc-grid">
+ <div class="calc-box"><span>Durée de facturation eau</span><strong>${c.waterDays} jours</strong><small>Du ${dateFmt($('waterDateFrom').value)} au ${dateFmt($('waterDateTo').value)}</small></div>
+ <div class="calc-box"><span>Effectif équivalent RDC / étage</span><strong>${fmt(c.rdcCount,2)} / ${fmt(c.upCount,2)}</strong><small>Total : ${fmt(wt,2)} personnes équivalentes</small></div>
+ <div class="calc-box"><span>Quote-part RDC / étage</span><strong>${pctR.toFixed(2)} % / ${pctU.toFixed(2)} %</strong><small>Sur le total de ${fmt(wt,2)}</small></div>
+ <div class="calc-box"><span>Montant eau RDC / étage</span><strong>${money(c.wr)} / ${money(c.wu)}</strong><small>Facture totale : ${money(waterAmount)}</small></div>
+ </div>
+ <div class="calc-detail"><b>Conversion des présences temporaires :</b><br>
+ RDC : ${fmt(c.rdcPeople??Number($('rdcPeople').value),0)} personnes habituelles ${c.rdcAdjustment>=0?'+':'−'} ${fmt(Math.abs(c.rdcAdjustment),2)} personne-jours ÷ ${c.waterDays} jours = <b>${fmt(c.rdcCount,3)} personnes équivalentes</b>.<br>
+ 1er étage : ${fmt(c.upPeople??Number($('upPeople').value),0)} personnes habituelles ${c.upAdjustment>=0?'+':'−'} ${fmt(Math.abs(c.upAdjustment),2)} personne-jours ÷ ${c.waterDays} jours = <b>${fmt(c.upCount,3)} personnes équivalentes</b>.<br><br>
+ <b>Règle de trois — RDC :</b> ${money(waterAmount)} × ${fmt(c.rdcCount,3)} ÷ ${fmt(wt,3)} = <b>${money(c.wr)}</b>.<br>
+ <b>Règle de trois — 1er étage :</b> ${money(waterAmount)} × ${fmt(c.upCount,3)} ÷ ${fmt(wt,3)} = <b>${money(c.wu)}</b>.</div>`;
+}
+['mainOld','mainNew','rdcOld','rdcNew','upOld','upNew','elecAmount','waterAmount','elecDateFrom','elecDateTo','waterDateFrom','waterDateTo','rdcPeople','upPeople'].forEach(id=>$(id).addEventListener('input',preview));
+function getPeriodData(){
+ const c=calc();if(!$('periodName').value.trim())throw Error('Veuillez saisir le libellé de la période.');
+ if(!c.valid)throw Error('Index invalides ou manquants : vérifiez le compteur général et le sous-compteur RDC.');
+ if(c.gap<-.001)throw Error('La somme des sous-compteurs dépasse le compteur général. Corrigez les index avant l’enregistrement.');if(c.wa>0&&c.peopleTotal<=0)throw Error('Le nombre total de personnes doit être supérieur à zéro pour répartir la facture d’eau.');if(c.total===0&&Number($('elecAmount').value)>0)throw Error('La consommation électrique est nulle : impossible de répartir une facture positive au prorata des kWh. Vérifiez les index.');
+ for(const [a,b,label] of [['elecDateFrom','elecDateTo','électricité'],['waterDateFrom','waterDateTo','eau']])if(!$(a).value||!$(b).value||$(b).value<$(a).value)throw Error('Les dates de facturation '+label+' sont invalides.');
+ const old=editingId?db.periods.find(x=>x.id===editingId):null;
+ return{id:editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())),name:$('periodName').value.trim(),
+ elec:{from:$('elecDateFrom').value,to:$('elecDateTo').value,invoiceRef:$('elecInvoiceRef').value.trim(),amount:Number($('elecAmount').value)||0,mainOld:num('mainOld'),mainNew:num('mainNew'),total:c.total,rdcOld:num('rdcOld'),rdcNew:num('rdcNew'),rdc:c.r,upOld:num('upOld'),upNew:num('upNew'),up:c.u,gap:c.gap,hasUpReading:c.hasU,allocRdc:c.ar,allocUp:c.au,payRdc:c.er,payUp:c.eu,refRdc:old?.elec.refRdc||'',refUp:old?.elec.refUp||''},
+ water:{from:$('waterDateFrom').value,to:$('waterDateTo').value,invoiceRef:$('waterInvoiceRef').value.trim(),amount:c.wa,rdcPeople:Number($('rdcPeople').value)||0,upPeople:Number($('upPeople').value)||0,rdcAdjust:Number($('rdcAdjust').value)||0,upAdjust:Number($('upAdjust').value)||0,rdcCount:c.rdcCount,upCount:c.upCount,peopleTotal:c.peopleTotal,waterDays:c.waterDays,rdcAdjustment:c.rdcAdjustment,upAdjustment:c.upAdjustment,events:JSON.parse(JSON.stringify(temporaryEvents)),payRdc:c.wr,payUp:c.wu,refRdc:old?.water.refRdc||'',refUp:old?.water.refUp||''},created:old?.created||new Date().toISOString()};
+}
+function resetEditor(){editingId=null;$('savePeriod').textContent='Enregistrer la période';}
+function startNewPeriod(){
+ resetEditor();temporaryEvents={rdc:[],up:[]};renderEvents();
+ const last=db.periods[0]||null;
+ ['periodName','elecInvoiceRef','waterInvoiceRef','mainNew','rdcNew','upNew','upOld','elecAmount','waterAmount'].forEach(id=>{if($(id))$(id).value='';});
+ $('periodName').value='';
+ $('mainOld').value=last?.elec?.mainNew??'';
+ $('rdcOld').value=last?.elec?.rdcNew??'';
+ $('upOld').value=last?.elec?.upNew??'';
+ $('elecDateFrom').value=last?.elec?.to||'';
+ $('waterDateFrom').value=last?.water?.to||'';
+ $('elecDateTo').value='';$('waterDateTo').value='';
+ $('rdcPeople').value=last?.water?.rdcPeople??6;
+ $('upPeople').value=last?.water?.upPeople??4;
+ preview();
+}
+$('savePeriod').onclick=()=>{try{let p=getPeriodData();if(editingId){let i=db.periods.findIndex(x=>x.id===editingId);if(i<0)throw Error('Cette période n’existe plus.');db.periods[i]=p;toast('Décompte modifié et enregistré.')}else{if(db.periods.some(x=>x.name.trim().toLowerCase()===p.name.toLowerCase()&&x.elec.from===p.elec.from&&x.elec.to===p.elec.to&&x.water.from===p.water.from&&x.water.to===p.water.to))throw Error('Une période identique existe déjà. Vérifiez l’historique avant de créer un doublon.');db.periods.unshift(p);toast('Période enregistrée avec succès.')}persist();resetEditor();showPage('history')}catch(e){toast(e.message)}};
+$('resetForm').onclick=()=>{if(confirm('Préparer une nouvelle période ? Les champs non enregistrés seront effacés. Les derniers index seront repris comme anciens index.'))startNewPeriod();};
+function tenantAmounts(p,side){
+ const isR=side==='Rdc',e=p.elec||{},w=p.water||{};
+ const billE=Math.max(0,Number(e.amount)||0),billW=Math.max(0,Number(w.amount)||0);
+ const rKwh=Math.max(0,Number(e.allocRdc??e.rdc)||0),uKwh=Math.max(0,Number(e.allocUp??e.up)||0),kwhSum=rKwh+uKwh;
+ const rElec=kwhSum?Math.round(billE*rKwh/kwhSum):0,ePay=isR?rElec:billE-rElec;
+ const rCount=Math.max(0,Number(w.rdcCount??w.rdcPeople??6)||0),uCount=Math.max(0,Number(w.upCount??w.upPeople??4)||0),people=rCount+uCount;
+ const rWater=people?Math.round(billW*rCount/people):0,wPay=isR?rWater:billW-rWater;
+ return{elec:ePay,water:wPay,total:ePay+wPay};
+}
+function tenantTotals(p,side){return tenantAmounts(p,side).total}
+function getDashboardRows(){
+ const type=$('dashType')?.value||'all',from=$('dashFrom')?.value||'',to=$('dashTo')?.value||'',id=$('dashPeriod')?.value||'all';
+ return db.periods.filter(p=>{if(id!=='all'&&p.id!==id)return false;const e=p.elec||{},w=p.water||{};const ok=(a,b)=>(!from||b>=from)&&(!to||a<=to);return type==='elec'?ok(e.from||'',e.to||''):type==='water'?ok(w.from||'',w.to||''):ok(e.from||'',e.to||'')||ok(w.from||'',w.to||'')});
+}
+function renderDashboard(){
+ const prev=$('dashPeriod').value;$('dashPeriod').innerHTML='<option value="all">Toutes les périodes</option>'+db.periods.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if([...$('dashPeriod').options].some(o=>o.value===prev))$('dashPeriod').value=prev;
+ const rows=getDashboardRows(),type=$('dashType').value,showE=type!=='water',showW=type!=='elec',sum=f=>rows.reduce((n,p)=>n+f(p),0),p=rows[0]||null;
+ $('dashCount').textContent=rows.length+' période(s) sélectionnée(s)';
+ $('kElec').textContent=showE?fmt(sum(x=>Number(x.elec.total)||0),0)+' kWh':'—';$('kElecFoot').textContent=showE?rows.length+' période(s) · consommation cumulée':'Filtre eau uniquement';
+ $('kWater').textContent=showW?money(sum(x=>Number(x.water.amount)||0)):'—';$('kWaterFoot').textContent=showW?rows.length+' période(s) · factures cumulées':'Filtre électricité uniquement';
+ $('kTotal').textContent=money(sum(x=>(showE?Number(x.elec.amount)||0:0)+(showW?Number(x.water.amount)||0:0)));
+ const valid=rows.filter(x=>Number(x.elec.total)>0),avg=k=>valid.length?valid.reduce((n,x)=>n+Number((x.elec[k]??(k==='allocRdc'?x.elec.rdc:x.elec.up))||0),0)/valid.length:0;
+ $('avgRdc').textContent=valid.length&&showE?fmt(avg('allocRdc'),1)+' kWh':'—';$('avgUp').textContent=valid.length&&showE?fmt(avg('allocUp'),1)+' kWh':'—';$('avgRdcFoot').textContent=valid.length+' période(s)';$('avgUpFoot').textContent=valid.length+' période(s)';
+ let refs=0,all=0;rows.forEach(x=>['Rdc','Up'].forEach(side=>['elec','water'].forEach(k=>{if((k==='elec'&&showE)||(k==='water'&&showW)){all++;if(x[k]['ref'+side])refs++}})));$('kPaid').textContent=refs+' / '+all;
+ $('lastSplit').innerHTML=p?`<div class="period-card"><div><h3>${esc(p.name)}</h3><p>Électricité : ${dateFmt(p.elec.from)} — ${dateFmt(p.elec.to)}<br>Eau : ${dateFmt(p.water.from)} — ${dateFmt(p.water.to)}</p></div><span class="pill">${money((showE?p.elec.amount:0)+(showW?p.water.amount:0))}</span></div><div style="margin-top:16px">${splitRow(db.settings.rdc,(showE?tenantAmounts(p,'Rdc').elec:0)+(showW?tenantAmounts(p,'Rdc').water:0),(showE?p.elec.amount:0)+(showW?p.water.amount:0),'#4263eb')}${splitRow(db.settings.up,(showE?tenantAmounts(p,'Up').elec:0)+(showW?tenantAmounts(p,'Up').water:0),(showE?p.elec.amount:0)+(showW?p.water.amount:0),'#13a8a8')}</div>`:'<div class="empty"><b>Aucune donnée</b>Aucune période ne correspond aux filtres.</div>';
+ $('recentTable').innerHTML=tableHTML(rows.slice(0,5),false);drawChart(rows);
+}
+
+function splitRow(name,val,total,color){let pct=total?val/total*100:0;return`<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${esc(name)}</b><b>${money(val)}</b></div><div class="barline"><i style="width:${pct}%;background:${color}"></i></div><div class="muted" style="font-size:10px;margin-top:3px">${pct.toFixed(1)} % du total</div></div>`}
+function tableHTML(list,withActions=true){
+ if(!list.length)return'<div class="empty"><b>Aucune période enregistrée</b>Les périodes sauvegardées apparaîtront ici.</div>';
+ return`<table><thead><tr><th>Période / factures JIRAMA</th><th>Consommation attribuée</th><th class="right">Électricité répartie</th><th class="right">Eau répartie</th><th class="right">Total par logement</th>${withActions?'<th>Actions</th>':''}</tr></thead><tbody>${list.map(p=>{const r=tenantAmounts(p,'Rdc'),u=tenantAmounts(p,'Up');return`<tr><td><b>${esc(p.name)}</b><br><span class="muted">Électricité : ${esc(p.elec.invoiceRef||'—')} · ${dateFmt(p.elec.from)} – ${dateFmt(p.elec.to)}<br>Eau : ${esc(p.water.invoiceRef||'—')} · ${dateFmt(p.water.from)} – ${dateFmt(p.water.to)}</span></td><td>RDC : ${fmt(p.elec.allocRdc??p.elec.rdc)} kWh<br>Étage : ${fmt(p.elec.allocUp??p.elec.up)} kWh</td><td class="right">RDC ${money(r.elec)}<br>Étage ${money(u.elec)}<br><b>${money(p.elec.amount)}</b></td><td class="right">RDC ${money(r.water)}<br>Étage ${money(u.water)}<br><b>${money(p.water.amount)}</b></td><td class="right">RDC ${money(r.total)}<br>Étage ${money(u.total)}<br><b>${money(r.total+u.total)}</b></td>${withActions?`<td><button class="btn small" onclick="editPeriod('${p.id}')">Modifier</button> <button class="btn small" onclick="editPayments('${p.id}')">Paiements</button> <button class="btn small" onclick="selectShare('${p.id}')">Décompte</button> <button class="btn small danger" onclick="deletePeriod('${p.id}')">Supprimer</button></td>`:''}</tr>`}).join('')}</tbody></table>`;
+}
+function renderHistory(){
+ const q=($('historySearch')?.value||'').trim().toLocaleLowerCase('fr'),type=$('historyType')?.value||'all';
+ const from=$('historyFrom')?.value||'',to=$('historyTo')?.value||'',sort=$('historySort')?.value||'newest';
+ let rows=db.periods.filter(p=>{
+  const hay=[p.name,p.elec.invoiceRef,p.water.invoiceRef,p.elec.refRdc,p.elec.refUp,p.water.refRdc,p.water.refUp].join(' ').toLocaleLowerCase('fr');
+  if(q&&!hay.includes(q))return false;
+  const e=p.elec||{},w=p.water||{};
+  if(type==='elec'&&((from&&(e.to||'')<from)||(to&&(e.from||'')>to)))return false;
+  if(type==='water'&&((from&&(w.to||'')<from)||(to&&(w.from||'')>to)))return false;
+  if(type==='all'&&(from||to)){
+   const overlaps=(a,b)=>((!from||b>=from)&&(!to||a<=to));
+   if(!overlaps(e.from||'',e.to||'')&&!overlaps(w.from||'',w.to||''))return false;
+  }
+  return true;
+ });
+ rows.sort((a,b)=>sort==='oldest'?String(a.elec.from||'').localeCompare(String(b.elec.from||'')):sort==='name'?a.name.localeCompare(b.name,'fr'):sort==='amountDesc'?((b.elec.amount+b.water.amount)-(a.elec.amount+a.water.amount)):sort==='amountAsc'?((a.elec.amount+a.water.amount)-(b.elec.amount+b.water.amount)):sort==='elecDesc'?((b.elec.total||0)-(a.elec.total||0)):String(b.elec.from||'').localeCompare(String(a.elec.from||'')));
+ $('historyTable').innerHTML=tableHTML(rows,true);
+ $('historyCount').textContent=rows.length+' période(s) affichée(s) sur '+db.periods.length;
+}
+['dashFrom','dashTo','dashType','dashPeriod'].forEach(id=>$(id).addEventListener('change',renderDashboard));$('clearDashFilters').onclick=()=>{['dashFrom','dashTo'].forEach(id=>$(id).value='');$('dashType').value='all';$('dashPeriod').value='all';renderDashboard()};
+['historySearch','historyType','historyFrom','historyTo','historySort'].forEach(id=>$(id).addEventListener(id==='historySearch'?'input':'change',renderHistory));
+$('clearHistoryFilters').onclick=()=>{['historySearch','historyType','historyFrom','historyTo'].forEach(id=>$(id).value='');$('historySort').value='newest';renderHistory()};
+window.editPeriod=id=>{
+ let p=db.periods.find(x=>x.id===id);if(!p)return;editingId=id;
+ $('periodName').value=p.name||'';
+ $('elecAmount').value=p.elec.amount||0;$('elecInvoiceRef').value=p.elec.invoiceRef||'';
+ $('elecDateFrom').value=p.elec.from||p.from||'';$('elecDateTo').value=p.elec.to||p.to||'';
+ $('mainOld').value=p.elec.mainOld??'';$('mainNew').value=p.elec.mainNew??'';
+ $('rdcOld').value=p.elec.rdcOld??'';$('rdcNew').value=p.elec.rdcNew??'';
+ $('upOld').value=p.elec.upOld??'';$('upNew').value=p.elec.upNew??'';
+ $('waterAmount').value=p.water.amount||0;$('waterInvoiceRef').value=p.water.invoiceRef||'';
+ $('waterDateFrom').value=p.water.from||p.from||'';$('waterDateTo').value=p.water.to||p.to||'';
+ $('rdcPeople').value=p.water.rdcPeople??6;$('upPeople').value=p.water.upPeople??4;
+ temporaryEvents={rdc:Array.isArray(p.water.events?.rdc)?p.water.events.rdc:[],up:Array.isArray(p.water.events?.up)?p.water.events.up:[]};renderEvents();
+ $('savePeriod').textContent='Enregistrer les modifications';preview();showPage('new');
+};
+window.deletePeriod=id=>{if(confirm('Supprimer définitivement cette période et ses références de paiement ?')){db.periods=db.periods.filter(p=>p.id!==id);persist();renderHistory();renderDashboard();toast('Période supprimée.')}};
+window.editPayments=id=>{let p=db.periods.find(x=>x.id===id);if(!p)return;let a=prompt('Référence de paiement ÉLECTRICITÉ — '+db.settings.rdc,p.elec.refRdc||'');if(a===null)return;let b=prompt('Référence de paiement ÉLECTRICITÉ — '+db.settings.up,p.elec.refUp||'');if(b===null)return;let c=prompt('Référence de paiement EAU — '+db.settings.rdc,p.water.refRdc||'');if(c===null)return;let d=prompt('Référence de paiement EAU — '+db.settings.up,p.water.refUp||'');if(d===null)return;p.elec.refRdc=a.trim();p.elec.refUp=b.trim();p.water.refRdc=c.trim();p.water.refUp=d.trim();persist();renderHistory();renderDashboard();toast('Références enregistrées.')};
+window.selectShare=id=>{showPage('share');$('sharePeriod').value=id;makeShare()};
+function drawChart(sourcePeriods=db.periods){let c=$('historyChart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let arr=sourcePeriods.slice(0,8).reverse();if(!arr.length){ctx.fillStyle='#8491a5';ctx.font='13px sans-serif';ctx.fillText('Les données apparaîtront après la première période.',10,35);return}let max=Math.max(1,...arr.flatMap(p=>[tenantTotals(p,'Rdc'),tenantTotals(p,'Up')]));let pad={l:42,r:12,t:12,b:32},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.strokeStyle='#e8edf4';ctx.fillStyle='#8491a5';ctx.font='10px sans-serif';for(let i=0;i<=4;i++){let y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(Math.round(max*(1-i/4)/1000)+'k',3,y+3)}let step=cw/arr.length,bw=Math.min(24,step*.25);arr.forEach((p,i)=>{let x=pad.l+step*i+step/2;let vals=[tenantTotals(p,'Rdc'),tenantTotals(p,'Up')];vals.forEach((v,j)=>{let bh=v/max*ch;ctx.fillStyle=j?'#13a8a8':'#4263eb';ctx.fillRect(x+(j?2:-bw-2),pad.t+ch-bh,bw,bh)});ctx.fillStyle='#718096';ctx.textAlign='center';ctx.fillText(p.name.slice(0,9),x,pad.t+ch+18)});ctx.textAlign='left'}
+function fillShare(){let sel=$('sharePeriod'),old=sel.value;sel.innerHTML=db.periods.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(db.periods.some(p=>p.id===old))sel.value=old;else if(db.periods[0])sel.value=db.periods[0].id}
+function shareMarkup(p,refs){
+ let r=db.settings.rdc,u=db.settings.up,e=p.elec,w=p.water;
+ const oldR=e.rdcOld??'—',newR=e.rdcNew??'—',oldU=e.upOld??'—',newU=e.upNew??'—';
+ const hasU=e.hasUpReading??(e.upOld!=null&&e.upNew!=null);
+ const gap=e.gap??(e.total-(e.rdc||0)-(hasU?(e.up||0):0));
+ const shareGap=hasU?gap/2:0;
+ const rCount=Math.max(0,(w.rdcCount??(w.rdcPeople??6)));
+ const uCount=Math.max(0,(w.upCount??(w.upPeople??4)));
+ const waterTotal=rCount+uCount;
+ const pctR=waterTotal?100*rCount/waterTotal:0,pctU=waterTotal?100*uCount/waterTotal:0;
+ const eAllocTotal=Math.max(0,Number(e.allocRdc??e.rdc)||0)+Math.max(0,Number(e.allocUp??e.up)||0);
+ const rElecPay=eAllocTotal?Math.round((Number(e.amount)||0)*Math.max(0,Number(e.allocRdc??e.rdc)||0)/eAllocTotal):0;
+ const uElecPay=(Number(e.amount)||0)-rElecPay;
+ const rWaterPay=waterTotal?Math.round((Number(w.amount)||0)*rCount/waterTotal):0;
+ const uWaterPay=(Number(w.amount)||0)-rWaterPay;
+ const calcElec=(kwh)=>`${money(e.amount)} × ${fmt(kwh)} kWh ÷ ${fmt(e.total)} kWh = ${money(e.total?Math.round(e.amount*kwh/e.total):0)}`;
+ const tenant=(name,side,alloc,pay,count,pct,measured,oldIdx,newIdx,refElec,refWater)=>`<div class="share-column">
+ <h4>${side==='Rdc'?'🏠':'🏢'} ${esc(name)}</h4>
+ <div class="muted">ÉLECTRICITÉ — sous-compteur</div>
+ <div class="calc-detail">Ancien index : <b>${fmt(oldIdx)}</b> kWh<br>Nouvel index : <b>${fmt(newIdx)}</b> kWh<br>Consommation mesurée : <b>${fmt(measured)} kWh</b><br>${hasU?'Part d’écart : '+fmt(shareGap)+' kWh':'Ajustement : solde provisoire attribué au 1er étage'}<br>Consommation retenue : <b>${fmt(alloc)} kWh</b><br>Calcul : ${calcElec(alloc)}</div>
+ <b class="amount-line">${money(side==='Rdc'?rElecPay:uElecPay)}</b>
+ <div class="muted" style="margin-top:14px">EAU — prorata selon la présence sur la période</div>
+ <div class="calc-detail">Effectif équivalent : <b>${fmt(count,2)}</b> / ${fmt(waterTotal,2)}<br>Quote-part : <b>${pct.toFixed(1)} %</b><br>Calcul : ${money(w.amount)} × ${fmt(count,2)} ÷ ${fmt(waterTotal,2)} = <b>${money(side==='Rdc'?rWaterPay:uWaterPay)}</b></div>
+ <b class="amount-line">${money(side==='Rdc'?rWaterPay:uWaterPay)}</b>
+ <div class="share-total">TOTAL À PAYER : ${money((side==='Rdc'?rElecPay:uElecPay)+(side==='Rdc'?rWaterPay:uWaterPay))}</div>
+ ${refs?`<div class="footer-note">Réf. paiement électricité : ${esc(refElec||'À renseigner')}<br>Réf. paiement eau : ${esc(refWater||'À renseigner')}</div>`:''}
+ </div>`;
+ return `<div class="share-preview" id="shareCard">
+ <div class="share-head"><div><h3>DÉCOMPTE JIRAMA — RÉPARTITION DES CHARGES</h3><div class="muted"><b>${esc(p.name)}</b><br>Électricité : ${dateFmt(e.from||p.from)} au ${dateFmt(e.to||p.to)}<br>Eau : ${dateFmt(w.from||p.from)} au ${dateFmt(w.to||p.to)}</div></div><div style="font-weight:900;color:#4263eb;font-size:18px">RÉPARTI</div></div>
+ <div class="bill-summary"><h4>FACTURES JIRAMA À RÉPARTIR</h4><div class="bill-grid">
+ <div class="bill-item"><b>⚡ ÉLECTRICITÉ</b><strong>${money(e.amount)}</strong><small>Facture : ${esc(e.invoiceRef||'—')}<br>Index général : ${fmt(e.mainOld)} → ${fmt(e.mainNew)}<br>Consommation générale : ${fmt(e.total)} kWh</small></div>
+ <div class="bill-item"><b>💧 EAU</b><strong>${money(w.amount)}</strong><small>Facture : ${esc(w.invoiceRef||'—')}<br>Période : ${dateFmt(w.from||p.from)} au ${dateFmt(w.to||p.to)}<br>Effectif équivalent total : ${fmt(waterTotal,2)} personnes</small></div>
+ </div></div>
+ <div class="calc-detail"><b>Règle électricité :</b> ${hasU?'consommation de chaque sous-compteur + 50 % de l’écart entre le total JIRAMA et la somme des deux sous-compteurs.':'RDC = consommation mesurée ; 1er étage = solde du compteur général.'}<br><b>Écart électrique :</b> ${fmt(gap)} kWh ${hasU?'→ '+fmt(shareGap)+' kWh ajoutés à chaque logement':'→ non partagé (sous-compteur du 1er étage non relevé)'}.</div>
+ <div class="share-columns">
+ ${tenant(r,'Rdc',e.allocRdc,e.payRdc,rCount,pctR,e.rdc,e.rdcOld,e.rdcNew,e.refRdc,w.refRdc)}
+ ${tenant(u,'Up',e.allocUp,e.payUp,uCount,pctU,e.up,e.upOld,e.upNew,e.refUp,w.refUp)}
+ </div>
+ <div class="footer-note">Décompte généré avec Réparti · Montants en Ariary · Vérifiez les références avant paiement.</div>
+ </div>`;
+}
+async function makeShare(){let p=db.periods.find(x=>x.id===$('sharePeriod').value);if(!p){toast('Aucune période à partager.');return} $('shareArea').innerHTML=shareMarkup(p,$('shareRefs').value==='yes');let el=$('shareCard');let canvas=await htmlToCanvas(el);currentShareBlob=await new Promise(res=>canvas.toBlob(res,'image/png'));$('downloadShare').disabled=false;$('nativeShare').disabled=false;toast('Image du décompte générée.')}
+function htmlToCanvas(el){return new Promise(resolve=>{
+ const w=1100,h=980,dpr=2,c=document.createElement('canvas');c.width=w*dpr;c.height=h*dpr;
+ const x=c.getContext('2d');x.scale(dpr,dpr);x.fillStyle='#f2f5fa';x.fillRect(0,0,w,h);
+ x.fillStyle='#fff';roundRect(x,18,18,w-36,h-36,18);x.fill();x.strokeStyle='#d6deea';x.lineWidth=1.5;x.stroke();
+ const wrap=(text,max)=>{let words=String(text).split(/\\s+/),lines=[],line='';for(const word of words){let t=line?line+' '+word:word;if(t.length>max){if(line)lines.push(line);line=word}else line=t}if(line)lines.push(line);return lines};
+ x.fillStyle='#172235';x.font='bold 25px Arial';x.fillText('DÉCOMPTE JIRAMA — RÉPARTITION DES CHARGES',48,65);
+ x.fillStyle='#536176';x.font='15px Arial';let head=wrap(el.querySelector('.share-head .muted').innerText.replace(/\\n/g,' · '),110);head.forEach((t,i)=>x.fillText(t,48,94+i*22));
+ x.fillStyle='#4263eb';x.font='bold 20px Arial';x.fillText('RÉPARTI',930,65);
+ let bill=el.querySelector('.bill-summary'),by=155;
+ x.fillStyle='#eaf0ff';roundRect(x,42,by,1016,175,14);x.fill();x.strokeStyle='#4263eb';x.lineWidth=2;x.stroke();
+ x.fillStyle='#2446b8';x.font='bold 18px Arial';x.fillText('FACTURES JIRAMA À RÉPARTIR',62,by+30);
+ let items=[...bill.querySelectorAll('.bill-item')];items.forEach((it,i)=>{let xx=62+i*500;x.fillStyle='#fff';roundRect(x,xx,by+44,480,112,10);x.fill();x.strokeStyle='#d9e2f4';x.stroke();let lines=it.innerText.split('\\n').filter(Boolean);x.fillStyle='#172235';x.font='bold 16px Arial';x.fillText(lines[0]||'',xx+14,by+70);x.font='bold 22px Arial';x.fillText(lines[1]||'',xx+14,by+98);x.font='12px Arial';x.fillStyle='#536176';(lines.slice(2).join(' · ')).slice(0,72);x.fillText((lines.slice(2).join(' · ')).slice(0,72),xx+14,by+128)});
+ let method=el.querySelector(':scope > .calc-detail');x.fillStyle='#f2f6fb';roundRect(x,42,345,1016,85,10);x.fill();x.fillStyle='#172235';x.font='13px Arial';let ml=wrap(method.innerText.replace(/\\n/g,' · '),150);ml.slice(0,3).forEach((t,i)=>x.fillText(t,58,372+i*20));
+ let cols=[...el.querySelectorAll('.share-column')];cols.forEach((col,i)=>{let xx=42+i*510,yy=450;x.fillStyle='#fbfcfe';roundRect(x,xx,yy,496,460,12);x.fill();x.strokeStyle='#d8e0eb';x.stroke();x.fillStyle='#172235';x.font='bold 19px Arial';x.fillText(col.querySelector('h4').innerText,xx+18,yy+34);
+ let nodes=[...col.querySelectorAll('.muted,.calc-detail,.amount-line,.share-total,.footer-note')];let cy=yy+65;
+ nodes.forEach(n=>{let isAmount=n.classList.contains('amount-line')||n.classList.contains('share-total');x.fillStyle=isAmount?'#172235':'#43516a';x.font=isAmount?'bold 17px Arial':'12px Arial';let lines=wrap(n.innerText.replace(/\\n/g,' · '),66);lines.forEach(line=>{if(cy<yy+435){x.fillText(line.slice(0,75),xx+18,cy);cy+=17}});cy+=7});
+ });
+ x.fillStyle='#718096';x.font='11px Arial';x.fillText('Décompte généré avec Réparti · Montants en Ariary · Vérifiez les références avant paiement.',48,950);
+ resolve(c)
+})}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+$('makeShare').onclick=makeShare;
+$('downloadShare').onclick=()=>{if(!currentShareBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(currentShareBlob);a.download='decompte-reparti.png';a.click();URL.revokeObjectURL(a.href)};
+$('nativeShare').onclick=async()=>{if(!currentShareBlob)return;let f=new File([currentShareBlob],'decompte-reparti.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Décompte des charges'});}catch(e){}}else toast('Partage direct non disponible : téléchargez le PNG puis joignez-le dans WhatsApp.')};
+$('saveSettings').onclick=()=>{db.settings.rdc=$('nameRdc').value.trim()||'RDC';db.settings.up=$('nameUp').value.trim()||'1er étage';persist();preview();renderDashboard();toast('Paramètres enregistrés.')};
+$('exportJson').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reparti-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+async function saveBackupToFolder(){
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-'),filename='Reparti-backup-'+stamp+'.json';
+ const payload=JSON.stringify({app:'Reparti',version:'1.5.0',exportedAt:new Date().toISOString(),periods:db.periods,settings:db.settings},null,2);
+ try{
+  if(!window.showDirectoryPicker)throw new Error('UNSUPPORTED');
+  const root=await window.showDirectoryPicker({mode:'readwrite'});
+  const dir=await root.getDirectoryHandle('backup',{create:true});
+  const file=await dir.getFileHandle(filename,{create:true});
+  const writable=await file.createWritable();await writable.write(new Blob([payload],{type:'application/json'}));await writable.close();
+  toast('Sauvegarde enregistrée dans le sous-dossier backup.');
+ }catch(err){
+  if(err.name==='AbortError')return;
+  if(err.message==='UNSUPPORTED'){
+   const blob=new Blob([payload],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   toast('Fichier téléchargé. Placez-le dans Téléchargements/backup.');
+  }else toast('Sauvegarde impossible : '+err.message);
+ }
+}
+const backupBtn=document.createElement('button');backupBtn.className='btn primary';backupBtn.textContent='Sauvegarder dans Téléchargements / backup';$('exportJson').parentElement.appendChild(backupBtn);backupBtn.onclick=saveBackupToFolder;
+
+$('importJson').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.periods)||!x.settings)throw Error('Format de sauvegarde non reconnu.');if(!confirm('Restaurer cette sauvegarde ? Les données actuelles seront remplacées.'))return;db=x;persist();$('nameRdc').value=db.settings.rdc;$('nameUp').value=db.settings.up;renderDashboard();renderHistory();toast('Sauvegarde restaurée.')}catch(err){toast('Import impossible : '+err.message)}e.target.value=''};
+$('clearData').onclick=()=>{if(confirm('Supprimer toutes les périodes et tous les paiements ? Cette action est irréversible. Exportez une sauvegarde avant de continuer.')){db.periods=[];persist();renderDashboard();renderHistory();toast('Historique réinitialisé.')}};
+window.addEventListener('resize',()=>{if(!$('page-dashboard').classList.contains('hidden'))drawChart(getDashboardRows())});
+$('nameRdc').value=db.settings.rdc;$('nameUp').value=db.settings.up;
+preview();renderDashboard();
+</script>
+</body></html>
