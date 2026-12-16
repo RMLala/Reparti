@@ -48,6 +48,34 @@ jobs:
           PY
           for script in /tmp/reparti-inline-*.js; do node --check "$script"; done
 
+      - name: Validate navigation and application actions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          pages = set(re.findall(r'data-page="([^"]+)"', html))
+          sections = set(re.findall(r'<section id="page-([^"]+)"', html))
+          if not pages or pages != sections:
+              raise SystemExit(f"Navigation incohérente : boutons={sorted(pages)}, sections={sorted(sections)}")
+          scripts = "\\n".join(re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.I | re.S))
+          functions = set(re.findall(r"(?:async\\s+)?function\\s+([A-Za-z_$][\\w$]*)\\s*\\(", scripts))
+          globals_ = set(re.findall(r"window\\.([A-Za-z_$][\\w$]*)\\s*=", scripts))
+          for handler in re.findall(r'onclick="([^"]+)"', html):
+              match = re.match(r"\\s*([A-Za-z_$][\\w$]*)\\s*\\(", handler)
+              if match and match.group(1) not in functions | globals_:
+                  raise SystemExit(f"Action HTML sans fonction : {match.group(1)}")
+          required = ["calc", "tenantAmounts", "renderDashboard", "renderHistory", "makeShare", "afActivate", "afTrial", "afSync"]
+          missing = [name for name in required if not re.search(r"\\b" + re.escape(name) + r"\\b", scripts + html)]
+          if missing:
+              raise SystemExit("Fonctions/commandes essentielles absentes : " + ", ".join(missing))
+          if "appforge-license-api.lalainaadclick.workers.dev" not in html or "productId:'REPARTI'" not in html:
+              raise SystemExit("Configuration AppForge V3 REPARTI absente.")
+          if 'rel="icon"' not in html or 'aria-label="Icône Réparti"' not in html:
+              raise SystemExit("Icône HTML Réparti absente.")
+          print("Navigation, actions HTML, fonctions métier, V3 et icône : contrôles statiques réussis.")
+          PY
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -67,6 +95,69 @@ jobs:
 
       - name: Synchronize Capacitor
         run: npx cap sync android
+
+      - name: Configure Réparti launcher icon
+        run: |
+          set -euo pipefail
+          RES="android/app/src/main/res"
+          mkdir -p "$RES/drawable" "$RES/values" "$RES/mipmap-anydpi" "$RES/mipmap-anydpi-v26"
+          cat > "$RES/drawable/reparti_icon_foreground.xml" <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="6" android:strokeLineJoin="round"
+                  android:pathData="M20,49 L54,21 L88,49 V88 H20 Z"/>
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="4" android:strokeLineCap="round"
+                  android:pathData="M20,64 H88"/>
+              <path android:fillColor="#C9FFF0" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="1.5" android:strokeLineJoin="round"
+                  android:pathData="M58,36 L41,61 H55 L49,80 L73,50 H59 L66,36 Z"/>
+          </vector>
+          XML
+          cat > "$RES/mipmap-anydpi/ic_launcher.xml" <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#2549D8" android:pathData="M0,0 H108 V108 H0 Z"/>
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="6" android:strokeLineJoin="round"
+                  android:pathData="M20,49 L54,21 L88,49 V88 H20 Z"/>
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="4" android:strokeLineCap="round"
+                  android:pathData="M20,64 H88"/>
+              <path android:fillColor="#C9FFF0" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="1.5" android:strokeLineJoin="round"
+                  android:pathData="M58,36 L41,61 H55 L49,80 L73,50 H59 L66,36 Z"/>
+          </vector>
+          XML
+          cat > "$RES/values/reparti_icon.xml" <<'XML'
+          <resources>
+              <color name="reparti_icon_background">#2549D8</color>
+          </resources>
+          XML
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'XML'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/reparti_icon_background"/>
+              <foreground android:drawable="@drawable/reparti_icon_foreground"/>
+          </adaptive-icon>
+          XML
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          source = manifest.read_text()
+          source, icon_count = re.subn(r'android:icon="[^"]+"', 'android:icon="@mipmap/ic_launcher"', source, count=1)
+          if icon_count != 1:
+              raise SystemExit("Attribut android:icon introuvable dans AndroidManifest.xml")
+          source = re.sub(r'android:roundIcon="[^"]+"', 'android:roundIcon="@mipmap/ic_launcher"', source, count=1)
+          manifest.write_text(source)
+          if '@mipmap/ic_launcher' not in source:
+              raise SystemExit("Icône Réparti non référencée dans le manifeste.")
+          print("Icône Réparti configurée : adaptive Android 26+ et VectorDrawable pour API 23+.")
+          PY
+
 
       - name: Configure Maven Central mirror
         run: |
@@ -175,7 +266,7 @@ jobs:
       - name: Publish HTML and Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Reparti-HTML-and-Android-API29-Release
+          name: Reparti-1.6.3-HTML-and-Android-API29-Release
           path: |
             index.html
             android/app/build/outputs/apk/release/app-release.apk
