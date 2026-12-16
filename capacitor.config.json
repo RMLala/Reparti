@@ -1,0 +1,8 @@
+{
+  "appId": "mg.appforge.reparti",
+  "appName": "Réparti",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
