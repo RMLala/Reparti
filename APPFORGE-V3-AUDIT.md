@@ -1,4 +1,4 @@
-# Audit AppForge V3 — Réparti 1.6.1
+# Audit AppForge V3 — Réparti 1.6.2
 
 Date : 16 décembre 2026  
 Dépôt : `RMLala/Reparti`  
@@ -8,7 +8,7 @@ Product ID client : `REPARTI` (à vérifier dans D1 avant mise en service)
 
 ## Résumé
 
-La source métier 1.6.0 a été conservée. La révision 1.6.1 corrige les métadonnées de sauvegarde, renforce l'import JSON et ajoute les informations À propos & Support. La chaîne Android API 29 Release signé a réussi sur le commit `31730f1` (run GitHub Actions `49793966534`).
+La source métier 1.6.0 a été conservée. La révision 1.6.2 a corrigé l'import et les informations de support ; la 1.6.2 intègre le client AppForge V3 dans le HTML autonome. La chaîne Android API 29 Release signé a réussi sur le commit `31730f1` (run GitHub Actions `49793966534`).
 
 ## Matrice de conformité
 
@@ -27,7 +27,7 @@ La source métier 1.6.0 a été conservée. La révision 1.6.1 corrige les méta
 | Collaboration Workspace | Désactivée | Réparti est un outil mono-gestionnaire ; les deux logements ne sont pas des comptes utilisateurs. |
 | PIN / biométrie | Non développé | Aucun verrouillage local dédié dans la source actuelle. |
 | Thèmes clair/sombre et Lucide | Non conformes | La source actuelle utilise son thème clair et des symboles/emoji ; pas de thème sombre ni de bibliothèque Lucide intégrée. |
-| CI et preuves | Partiellement testées | La compilation API 29 du commit `31730f1` est verte ; les corrections 1.6.1 nécessitent un nouveau run. |
+| CI et preuves | Partiellement testées | La compilation API 29 du commit `31730f1` est verte ; les corrections 1.6.2 nécessitent un nouveau run. |
 | Production Worker / D1 | Non vérifiée | Aucun accès administrateur Worker/D1 n'a été utilisé pendant cet audit. |
 
 ## Décisions d'architecture
@@ -48,4 +48,4 @@ La source métier 1.6.0 a été conservée. La révision 1.6.1 corrige les méta
 5. Tester activation, essai 168 h, expiration, révocation, Cloud hors ligne/reprise et conflit avec le Worker de production.
 6. Tester l'APK sur appareil Android API 29 ; la compilation CI seule ne prouve pas le lancement fonctionnel.
 
-**Conclusion :** la livraison HTML + APK Release API 29 est techniquement construite sur le commit de référence. La version 1.6.1 apporte des corrections locales. Le client licence/Cloud V3 est désormais intégré à la source HTML. La conformité V3 complète n'est pas certifiée : politique D1, tests de production, stockage Android Keystore et validation APK restent à réaliser.
+**Conclusion :** la livraison HTML + APK Release API 29 est techniquement construite sur le commit de référence. La version 1.6.2 apporte des corrections locales. Le client licence/Cloud V3 est désormais intégré à la source HTML. La conformité V3 complète n'est pas certifiée : politique D1, tests de production, stockage Android Keystore et validation APK restent à réaliser.
