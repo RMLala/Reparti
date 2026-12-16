@@ -28,10 +28,14 @@ Application web autonome de gestion et de répartition des factures JIRAMA entre
 
 ## Publication avec GitHub Pages
 
+Le workflow `.github/workflows/deploy.yml` vérifie la présence du fichier `index.html`, puis publie automatiquement l'application sur GitHub Pages à chaque `push` sur `main`.
+
 1. Dans le dépôt GitHub, ouvrir **Settings → Pages**.
-2. Dans **Build and deployment**, choisir **Deploy from a branch**.
-3. Sélectionner la branche principale (`main`) et le dossier `/(root)`.
-4. Enregistrer. GitHub Pages publiera automatiquement `index.html`.
+2. Dans **Build and deployment**, choisir **GitHub Actions** comme source.
+3. Enregistrer.
+4. Effectuer un `push` sur `main` ou lancer manuellement le workflow depuis **Actions**.
+
+Le déploiement n'exige ni compilation, ni dépendance npm, ni secret GitHub.
 
 ## Stockage et sauvegardes
 
@@ -45,10 +49,13 @@ Application web autonome de gestion et de répartition des factures JIRAMA entre
 
 ```text
 Reparti/
-├── index.html       # Application complète (HTML + CSS + JavaScript)
-├── README.md        # Présentation et instructions
-├── CHANGELOG.md     # Historique des versions du dépôt
-└── .gitignore       # Fichiers locaux à ne pas versionner
+├── .github/
+│   └── workflows/
+│       └── deploy.yml  # Validation et déploiement GitHub Pages
+├── index.html          # Application complète (HTML + CSS + JavaScript)
+├── README.md           # Présentation et instructions
+├── CHANGELOG.md        # Historique des versions du dépôt
+└── .gitignore          # Fichiers locaux à ne pas versionner
 ```
 
 ## Limites techniques connues
