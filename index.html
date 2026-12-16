@@ -33,7 +33,7 @@
  <div class="side-note">Données enregistrées sur cet appareil.<br><br><b>Conseil :</b> exportez régulièrement une sauvegarde JSON pour conserver vos historiques.</div>
 </aside>
 <main class="main">
- <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn small mobile-menu" id="menuBtn">☰</button><div><div class="crumb">GESTION IMMOBILIÈRE / CHARGES · RÉPARTI v1.6.0</div><strong id="topTitle">Vue d'ensemble</strong></div></div><div class="top-actions"><span class="pill">2 logements · RDC & 1er étage</span><span class="version-pill">Réparti v1.6.1</span><span class="muted" id="today"></span></div></header>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn small mobile-menu" id="menuBtn">☰</button><div><div class="crumb">GESTION IMMOBILIÈRE / CHARGES · RÉPARTI v1.6.1</div><strong id="topTitle">Vue d'ensemble</strong></div></div><div class="top-actions"><span class="pill">2 logements · RDC & 1er étage</span><span class="version-pill">Réparti v1.6.1</span><span class="muted" id="today"></span></div></header>
  <div class="content">
   <section id="page-dashboard">
    <div class="pagehead"><div><h1>Vue d'ensemble</h1><div class="sub">Suivez les consommations, répartitions et paiements des deux locataires.</div></div><button class="btn primary" onclick="showPage('new')">＋ Saisir une facture</button></div>
@@ -156,7 +156,23 @@
      <div class="field"><label>Logement 1</label><input id="nameRdc" value="RDC"></div><div class="field"><label>Logement 2</label><input id="nameUp" value="1er étage"></div>
     </div><div class="actions"><button class="btn primary" id="saveSettings">Enregistrer les paramètres</button></div>
     <div class="form-section"><h3>Sauvegarde des données</h3><p class="sub">Exportez toutes les périodes, index, calculs et références de paiement. Le fichier JSON peut être réimporté sur un autre appareil.</p><div class="actions"><button class="btn" id="exportJson">↓ Exporter sauvegarde JSON</button><label class="btn" for="importJson">↑ Restaurer sauvegarde JSON</label><input type="file" id="importJson" accept=".json,application/json" class="hidden"><button class="btn danger" id="clearData">Réinitialiser toutes les données</button></div></div>
-    <div class="form-section"><h3>À propos &amp; Support</h3><div class="preview"><div style="display:flex;align-items:center;gap:12px"><div class="logo">R</div><div><strong>Réparti</strong><div class="muted">Gestion des charges locatives · Version 1.6.1</div></div></div><p><strong>AppForge Studio</strong> · Made in Madagascar</p><p class="sub">Application autonome de répartition des factures JIRAMA entre logements. Les données métier restent enregistrées localement sur cet appareil.</p><p><strong>Support :</strong> <a href="mailto:lalainaadclick@gmail.com">lalainaadclick@gmail.com</a></p><p class="sub">Confidentialité : les périodes, index, montants et références de paiement sont conservés dans le stockage local du navigateur. Exportez régulièrement une sauvegarde JSON et conservez-la dans un emplacement sûr. Aucun partage automatique des données n’est activé dans cette version.</p></div></div><div class="form-section"><h3>Règles de calcul</h3><ul class="sub"><li>Électricité : consommation des sous-compteurs + partage égal de l'écart avec le compteur général.</li><li>Montant électricité : réparti au prorata des kWh attribués à chaque logement.</li><li>Eau : prorata des effectifs équivalents corrigés des jours réels de présence et d'absence.</li><li>Arrondis : montants en Ariary entiers ; le dernier logement reçoit le reliquat d'arrondi pour garantir le total exact.</li></ul></div>
+    <div class="form-section" id="appforgeCloudPanel">
+ <h3>AppForge V3 — Licence & Cloud</h3>
+ <div class="preview">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><strong>Product ID : REPARTI</strong><span class="pill" id="afStatus">Non vérifié</span></div>
+  <p class="sub" id="afStatusDetail">Application locale disponible. Activez un essai ou une licence pour vérifier les droits auprès du Worker central.</p>
+  <div class="form-grid">
+   <div class="field"><label for="afLicenseCode">Code de licence</label><input id="afLicenseCode" type="text" maxlength="100" autocomplete="off" placeholder="Saisir le code de licence"></div>
+  </div>
+  <div class="actions" style="flex-wrap:wrap">
+   <button class="btn primary" id="afActivate">Activer la licence</button>
+   <button class="btn" id="afTrial">Démarrer l’essai gratuit de 7 jours</button>
+   <button class="btn" id="afSync">Synchroniser maintenant</button>
+  </div>
+  <p class="sub">Worker central : appforge-license-api.lalainaadclick.workers.dev. Les données locales sont conservées en cas d’expiration, de révocation ou d’indisponibilité du service. La première restauration Cloud et les conflits demandent un choix explicite.</p>
+  <p class="sub"><strong>Stockage Android :</strong> cette version utilise le stockage local du navigateur comme solution de repli. L’adaptateur Android Keystore reste à intégrer avant de considérer le stockage des jetons comme renforcé sur APK.</p>
+ </div>
+</div><div class="form-section"><h3>À propos &amp; Support</h3><div class="preview"><div style="display:flex;align-items:center;gap:12px"><div class="logo">R</div><div><strong>Réparti</strong><div class="muted">Gestion des charges locatives · Version 1.6.1</div></div></div><p><strong>AppForge Studio</strong> · Made in Madagascar</p><p class="sub">Application autonome de répartition des factures JIRAMA entre logements. Les données métier restent enregistrées localement sur cet appareil.</p><p><strong>Support :</strong> <a href="mailto:lalainaadclick@gmail.com">lalainaadclick@gmail.com</a></p><p class="sub">Confidentialité : les périodes, index, montants et références de paiement sont conservés dans le stockage local du navigateur. Exportez régulièrement une sauvegarde JSON et conservez-la dans un emplacement sûr. Aucun partage automatique des données n’est activé dans cette version.</p></div></div><div class="form-section"><h3>Règles de calcul</h3><ul class="sub"><li>Électricité : consommation des sous-compteurs + partage égal de l'écart avec le compteur général.</li><li>Montant électricité : réparti au prorata des kWh attribués à chaque logement.</li><li>Eau : prorata des effectifs équivalents corrigés des jours réels de présence et d'absence.</li><li>Arrondis : montants en Ariary entiers ; le dernier logement reçoit le reliquat d'arrondi pour garantir le total exact.</li></ul></div>
    </div>
   </section>
  </div>
@@ -438,5 +454,467 @@ $('clearData').onclick=()=>{if(confirm('Supprimer toutes les périodes et tous l
 window.addEventListener('resize',()=>{if(!$('page-dashboard').classList.contains('hidden'))drawChart(getDashboardRows())});
 $('nameRdc').value=db.settings.rdc;$('nameUp').value=db.settings.up;
 preview();renderDashboard();
+</script>
+/*
+ * AppForge Cloud client bridge
+ * No customer account, email, password, or organization is used.
+ * The entitlement is issued by /v1/activate or /v1/trial and scoped by the Worker.
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.AppForgeCloudSync = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const VERSION = 1;
+  const jsonClone = value => JSON.parse(JSON.stringify(value));
+  const stable = value => {
+    if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
+    if (value && typeof value === 'object') return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + stable(value[k])).join(',') + '}';
+    return JSON.stringify(value);
+  };
+  const base64 = bytes => {
+    let binary = '';
+    for (const byte of new Uint8Array(bytes)) binary += String.fromCharCode(byte);
+    return btoa(binary);
+  };
+  async function fingerprint(value) {
+    if (!globalThis.crypto?.subtle) throw new Error('Le chiffrement WebCrypto requis pour la synchronisation est indisponible.');
+    return base64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(stable(value))));
+  }
+  function randomId() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(24));
+    return Array.from(bytes, x => x.toString(16).padStart(2, '0')).join('');
+  }
+  function localStorageAdapter(storage) {
+    return {
+      get: async key => storage.getItem(key),
+      set: async (key, value) => storage.setItem(key, value),
+      remove: async key => storage.removeItem(key)
+    };
+  }
+
+  class AppForgeCloudSync {
+    constructor(options = {}) {
+      const productId = String(options.productId || '').trim().toUpperCase();
+      if (!/^[A-Z0-9_-]{3,40}$/.test(productId)) throw new Error('Identifiant produit AppForge invalide.');
+      const apiBase = String(options.apiBase || '').trim().replace(/\/$/, '');
+      if (!/^https:\/\//i.test(apiBase)) throw new Error('L’URL HTTPS du Worker AppForge Licence est requise.');
+      this.productId = productId;
+      this.apiBase = apiBase;
+      this.fetcher = options.fetch || globalThis.fetch?.bind(globalThis);
+      if (!this.fetcher) throw new Error('Fetch est indisponible dans cet environnement.');
+      this.store = options.store || localStorageAdapter(options.storage || globalThis.localStorage);
+      if (!this.store?.get || !this.store?.set) throw new Error('Fournis un stockage persistant avec get/set (Keystore Android recommandé).');
+      this.isOnline = options.isOnline || (() => globalThis.navigator?.onLine !== false);
+      this.installKey = options.installKey || 'appforge-install-v1:' + productId;
+      this.entitlementKey = options.entitlementKey || 'appforge-cloud-entitlement-v1:' + productId;
+      this.hooks = options.data || null;
+      this.onStatus = options.onStatus || (() => {});
+      this.onLicenseRevoked = options.onLicenseRevoked || (() => {});
+      this._lastStatusVerifiedAt = 0;
+      this._statusCheckMaxAgeMs = Math.max(30000, Number(options.statusCheckMaxAgeMs) || 300000);
+      this.onInitialRemote = options.onInitialRemote || null;
+      this.onConflict = options.onConflict || null;
+      this.debounceMs = Math.max(250, Number(options.debounceMs) || 1200);
+      this.pending = null;
+      this.started = false;
+      this._online = () => { if (this.started) { this._lastStatusVerifiedAt = 0; this.sync({ forceLicenseCheck: true }).catch(error => this._status({ state: 'error', error: error.message })); } };
+      this._visibility = () => { if (this.started && globalThis.document?.visibilityState === 'visible') { this._lastStatusVerifiedAt = 0; this.sync({ forceLicenseCheck: true }).catch(error => this._status({ state: 'error', error: error.message })); } };
+    }
+
+    _status(value) { try { this.onStatus(value); } catch (error) { console.warn('AppForge Cloud status handler:', error); } }
+    _resource(resource) {
+      const value = String(resource || 'default');
+      if (!/^[A-Za-z0-9_-]{1,80}$/.test(value)) throw new Error('Nom de ressource Cloud invalide.');
+      return value;
+    }
+    async _installationId() {
+      let id = await this.store.get(this.installKey);
+      if (!id) { id = randomId(); await this.store.set(this.installKey, id); }
+      if (id.length < 16 || id.length > 120) throw new Error('Identifiant local de cette installation invalide.');
+      return id;
+    }
+    async _record() {
+      try { return JSON.parse(await this.store.get(this.entitlementKey) || 'null') || { version: VERSION, revisions: {}, fingerprints: {} }; }
+      catch { throw new Error('Les informations d’accès Cloud locales sont illisibles. Réactive la licence ou restaure une sauvegarde.'); }
+    }
+    async _save(record) { record.version = VERSION; await this.store.set(this.entitlementKey, JSON.stringify(record)); }
+    async _request(path, options = {}, bearer = '') {
+      const response = await this.fetcher(this.apiBase + path, {
+        ...options,
+        headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(bearer ? { Authorization: 'Bearer ' + bearer } : {}), ...(options.headers || {}) }
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const error = new Error(data.error || 'Le Worker AppForge a répondu HTTP ' + response.status + '.');
+        error.status = response.status;
+        error.data = data;
+        throw error;
+      }
+      return data;
+    }
+    async _acceptEntitlement(data) {
+      if (!data?.token || !data?.cloudAccess?.token) throw new Error('Activation acceptée sans jeton Cloud. Vérifie la version déployée du Worker.');
+      const record = await this._record();
+      record.licenseToken = data.token;
+      record.cloudToken = data.cloudAccess.token;
+      record.cloudExpiresAt = data.cloudAccess.expiresAt || null;
+      record.activatedAt = new Date().toISOString();
+      record.revisions ||= {};
+      record.fingerprints ||= {};
+      await this._save(record);
+      return record;
+    }
+    async activate(code) {
+      const value = String(code || '').trim().toUpperCase();
+      if (!value) throw new Error('Saisis le code de licence.');
+      this._status({ state: 'activating' });
+      const data = await this._request('/v1/activate', { method: 'POST', body: JSON.stringify({ productId: this.productId, code: value, installationId: await this._installationId() }) });
+      await this._acceptEntitlement(data);
+      this._status({ state: 'licensed', expiresAt: data.expiresAt || null, cloud: 'ready' });
+      let sync = { state: 'ready' };
+      if (this.hooks) sync = await this.sync();
+      return { ...data, sync };
+    }
+    async startTrial() {
+      const data = await this._request('/v1/trial', { method: 'POST', body: JSON.stringify({ productId: this.productId, installationId: await this._installationId() }) });
+      await this._acceptEntitlement(data);
+      this._status({ state: 'trial', expiresAt: data.expiresAt, cloud: 'ready' });
+      let sync = { state: 'ready' };
+      if (this.hooks) sync = await this.sync();
+      return { ...data, sync };
+    }
+    async _rejectLicense(record, error) {
+      record.licenseToken = '';
+      record.cloudToken = '';
+      record.cloudExpiresAt = null;
+      record.revokedAt = new Date().toISOString();
+      await this._save(record);
+      this._lastStatusVerifiedAt = 0;
+      const detail = { state: 'revoked', active: false, error: error.message, preserveLocalData: true };
+      this._status(detail);
+      try { this.onLicenseRevoked(detail); } catch (callbackError) { console.warn('AppForge revocation handler:', callbackError); }
+      return detail;
+    }
+    async checkLicenseStatus(options = {}) {
+      if (!this.isOnline()) {
+        const detail = { state: 'offline', verified: false, preserveLocalData: true };
+        this._status(detail);
+        return detail;
+      }
+      const record = await this._record();
+      if (!record.licenseToken) {
+        const detail = { state: 'unlicensed', active: false };
+        this._status(detail);
+        return detail;
+      }
+      if (!options.force && this._lastStatusVerifiedAt && Date.now() - this._lastStatusVerifiedAt < this._statusCheckMaxAgeMs) {
+        return { state: 'licensed', active: true, cached: true };
+      }
+      try {
+        const result = await this._request('/v1/status', {
+          method: 'POST',
+          body: JSON.stringify({ productId: this.productId, token: record.licenseToken, installationId: await this._installationId() })
+        });
+        if (!result.active) {
+          const error = new Error(result.error || 'Cette licence a été révoquée, désactivée ou expirée.');
+          error.status = 403;
+          error.data = result;
+          return this._rejectLicense(record, error);
+        }
+        this._lastStatusVerifiedAt = Date.now();
+        record.statusCheckedAt = new Date().toISOString();
+        await this._save(record);
+        const detail = { state: 'licensed', active: true, checkedAt: record.statusCheckedAt, expiresAt: result.expiresAt || null };
+        this._status(detail);
+        return detail;
+      } catch (error) {
+        if ([401, 403].includes(error.status) || error.data?.revoked || error.data?.expired || error.data?.invalid) return this._rejectLicense(record, error);
+        const detail = { state: 'verification-pending', active: null, error: error.message, preserveLocalData: true };
+        this._status(detail);
+        return detail;
+      }
+    }
+    async _cloudToken(force = false) {
+      const verification = await this.checkLicenseStatus();
+      if (verification.state !== 'licensed') throw new Error(verification.error || (verification.state === 'revoked' ? 'Cette licence a été révoquée.' : 'La licence doit être vérifiée en ligne avant la synchronisation.'));
+      let record = await this._record();
+      if (!record.licenseToken) throw new Error('Active d’abord une licence AppForge ou un essai.');
+      const expires = Date.parse(record.cloudExpiresAt || '');
+      if (!force && record.cloudToken && Number.isFinite(expires) && expires > Date.now() + 60000) return record.cloudToken;
+      const renewed = await this._request('/v1/cloud/token', {
+        method: 'POST',
+        body: JSON.stringify({ productId: this.productId, installationId: await this._installationId(), licenseToken: record.licenseToken })
+      });
+      if (!renewed.token) throw new Error('Le Worker n’a pas retourné de jeton Cloud.');
+      record = await this._record();
+      record.cloudToken = renewed.token;
+      record.cloudExpiresAt = renewed.expiresAt || null;
+      await this._save(record);
+      return renewed.token;
+    }
+    async _read(resource, token) {
+      return this._request('/v1/cloud/snapshot?resource=' + encodeURIComponent(resource), {}, token);
+    }
+    async _write(resource, snapshot, expectedRevision, token) {
+      const payload = JSON.stringify({ expectedRevision, snapshot });
+      if (new TextEncoder().encode(payload).byteLength > 440000) throw new Error('La sauvegarde dépasse 440 Ko. Réduis les données ou les pièces jointes avant la synchronisation.');
+      return this._request('/v1/cloud/snapshot?resource=' + encodeURIComponent(resource), { method: 'PUT', body: payload }, token);
+    }
+    async sync(options = {}) {
+      const hooks = options.data || this.hooks;
+      if (!hooks?.getSnapshot || !hooks?.applySnapshot) throw new Error('Déclare data.getSnapshot et data.applySnapshot pour relier les données de cette application.');
+      const resource = this._resource(options.resource || 'default');
+      if (!this.isOnline()) return { state: 'offline' };
+      const license = await this.checkLicenseStatus({ force: options.forceLicenseCheck === true });
+      if (license.state === 'revoked' || license.state === 'unlicensed') return { ...license, resource };
+      if (license.state === 'verification-pending') return { ...license, resource, localOnly: true };
+      this._status({ state: 'syncing', resource });
+      let token = await this._cloudToken();
+      let remote;
+      try { remote = await this._read(resource, token); }
+      catch (error) {
+        if (error.status === 401) { token = await this._cloudToken(true); remote = await this._read(resource, token); }
+        else throw error;
+      }
+      const local = await hooks.getSnapshot();
+      if (!local || typeof local !== 'object' || Array.isArray(local)) throw new Error('data.getSnapshot doit renvoyer un objet JSON.');
+      const localHash = await fingerprint(local);
+      const record = await this._record();
+      const known = record.fingerprints?.[resource] || null;
+      const knownRevision = Number(record.revisions?.[resource] || 0);
+      if (!remote.snapshot) {
+        return this._upload(resource, local, localHash, Number(remote.revision || 0), token, hooks);
+      }
+      const remoteHash = await fingerprint(remote.snapshot);
+      if (!known) {
+        if (!this.onInitialRemote) {
+          this._status({ state: 'choice-required', resource, revision: remote.revision });
+          return { state: 'remote-available', resource, revision: remote.revision, snapshot: jsonClone(remote.snapshot) };
+        }
+        const choice = await this.onInitialRemote({ resource, local: jsonClone(local), remote: jsonClone(remote.snapshot), revision: remote.revision });
+        return this._resolveChoice(choice, { resource, local, localHash, remote, remoteHash, token, hooks });
+      }
+      const localChanged = localHash !== known;
+      const remoteChanged = remoteHash !== known;
+      if (Number(remote.revision) === knownRevision && !localChanged) {
+        this._status({ state: 'synced', resource, revision: remote.revision, direction: 'none' });
+        return { state: 'synced', direction: 'none', revision: remote.revision };
+      }
+      if (!localChanged && remoteChanged) {
+        await hooks.applySnapshot(jsonClone(remote.snapshot));
+        await this._remember(resource, remoteHash, remote.revision);
+        this._status({ state: 'synced', resource, revision: remote.revision, direction: 'download' });
+        return { state: 'synced', direction: 'download', revision: remote.revision };
+      }
+      if (localChanged && !remoteChanged && Number(remote.revision) === knownRevision) {
+        return this._upload(resource, local, localHash, Number(remote.revision), token, hooks);
+      }
+      if (localChanged && !remoteChanged && Number(remote.revision) > knownRevision) {
+        return this._upload(resource, local, localHash, Number(remote.revision), token, hooks);
+      }
+      if (!localChanged && !remoteChanged && Number(remote.revision) > knownRevision) {
+        await this._remember(resource, remoteHash, remote.revision);
+        this._status({ state: 'revision-changed', resource, revision: remote.revision });
+        return { state: 'synced', direction: 'none', revision: remote.revision };
+      }
+      if (this.onConflict) {
+        const choice = await this.onConflict({ resource, local: jsonClone(local), remote: jsonClone(remote.snapshot), localRevision: knownRevision, remoteRevision: remote.revision });
+        return this._resolveChoice(choice, { resource, local, localHash, remote, remoteHash, token, hooks });
+      }
+      this._status({ state: 'conflict', resource, localRevision: knownRevision, remoteRevision: remote.revision });
+      return { state: 'conflict', resource, localRevision: knownRevision, remoteRevision: remote.revision };
+    }
+    async _resolveChoice(choice, ctx) {
+      if (choice === 'remote') {
+        await ctx.hooks.applySnapshot(jsonClone(ctx.remote.snapshot));
+        await this._remember(ctx.resource, ctx.remoteHash, ctx.remote.revision);
+        this._status({ state: 'synced', resource: ctx.resource, revision: ctx.remote.revision, direction: 'download' });
+        return { state: 'synced', direction: 'download', revision: ctx.remote.revision };
+      }
+      const selected = choice === 'local' ? ctx.local : choice && typeof choice === 'object' ? choice : null;
+      if (!selected) {
+        this._status({ state: 'choice-required', resource: ctx.resource, revision: ctx.remote.revision });
+        return { state: 'remote-available', resource: ctx.resource, revision: ctx.remote.revision };
+      }
+      const hash = await fingerprint(selected);
+      return this._upload(ctx.resource, selected, hash, Number(ctx.remote.revision), ctx.token, ctx.hooks);
+    }
+    async _upload(resource, snapshot, hash, revision, token, hooks = this.hooks, allowConflictCallback = true) {
+      try {
+        const written = await this._write(resource, snapshot, revision, token);
+        await this._remember(resource, hash, written.revision);
+        this._status({ state: 'synced', resource, revision: written.revision, direction: 'upload' });
+        return { state: 'synced', direction: 'upload', revision: written.revision };
+      } catch (error) {
+        if (error.status === 409) {
+          if (allowConflictCallback && this.onConflict && error.data?.snapshot && hooks?.applySnapshot) {
+            const latestRevision = Number(error.data.revision || 0);
+            const choice = await this.onConflict({ resource, local: jsonClone(snapshot), remote: jsonClone(error.data.snapshot), localRevision: Number(revision), remoteRevision: latestRevision, raced: true });
+            if (choice === 'remote') {
+              await hooks.applySnapshot(jsonClone(error.data.snapshot));
+              await this._remember(resource, await fingerprint(error.data.snapshot), latestRevision);
+              this._status({ state: 'synced', resource, revision: latestRevision, direction: 'download' });
+              return { state: 'synced', direction: 'download', revision: latestRevision };
+            }
+            const selected = choice === 'local' ? snapshot : choice && typeof choice === 'object' ? choice : null;
+            if (selected) return this._upload(resource, selected, await fingerprint(selected), latestRevision, token, hooks, false);
+          }
+          this._status({ state: 'conflict', resource, remoteRevision: error.data?.revision });
+          return { state: 'conflict', resource, remoteRevision: error.data?.revision };
+        }
+        throw error;
+      }
+    }
+    async _remember(resource, hash, revision) {
+      const record = await this._record();
+      record.fingerprints ||= {};
+      record.revisions ||= {};
+      record.fingerprints[resource] = hash;
+      record.revisions[resource] = Number(revision || 0);
+      await this._save(record);
+    }
+    async deleteRemoteSnapshot(resource = 'default') {
+      const token = await this._cloudToken();
+      const key = this._resource(resource);
+      const result = await this._request('/v1/cloud/snapshot?resource=' + encodeURIComponent(key), { method: 'DELETE' }, token);
+      const record = await this._record();
+      record.revisions ||= {}; record.fingerprints ||= {};
+      delete record.revisions[key]; delete record.fingerprints[key];
+      await this._save(record);
+      this._status({ state: 'cloud-deleted', resource: key, deleted: Number(result.deleted || 0) });
+      return result;
+    }
+    async chooseRemote(resource = 'default') {
+      const token = await this._cloudToken(), remote = await this._read(this._resource(resource), token);
+      if (!remote.snapshot) return { state: 'empty' };
+      if (!this.hooks?.applySnapshot) throw new Error('Déclare data.applySnapshot avant de restaurer le Cloud.');
+      await this.hooks.applySnapshot(jsonClone(remote.snapshot));
+      await this._remember(resource, await fingerprint(remote.snapshot), remote.revision);
+      this._status({ state: 'synced', resource, revision: remote.revision, direction: 'download' });
+      return { state: 'synced', direction: 'download', revision: remote.revision };
+    }
+    async chooseLocal(resource = 'default') {
+      if (!this.hooks?.getSnapshot) throw new Error('Déclare data.getSnapshot avant d’envoyer les données locales.');
+      const token = await this._cloudToken(), key = this._resource(resource), remote = await this._read(key, token), local = await this.hooks.getSnapshot();
+      if (!local || typeof local !== 'object' || Array.isArray(local)) throw new Error('data.getSnapshot doit renvoyer un objet JSON.');
+      return this._upload(key, local, await fingerprint(local), Number(remote.revision || 0), token, this.hooks);
+    }
+    start() {
+      if (!this.hooks?.getSnapshot || !this.hooks?.applySnapshot) throw new Error('Configure les adaptateurs de données avant start().');
+      if (!this.started) { this.started = true; globalThis.addEventListener?.('online', this._online); globalThis.document?.addEventListener?.('visibilitychange', this._visibility); }
+      return this.sync({ forceLicenseCheck: true });
+    }
+    notifyLocalChange(resource = 'default') {
+      if (!this.started || !this.isOnline()) return;
+      clearTimeout(this.pending);
+      this.pending = setTimeout(() => this.sync({ resource }).catch(error => this._status({ state: 'error', error: error.message })), this.debounceMs);
+    }
+    stop() {
+      this.started = false;
+      clearTimeout(this.pending);
+      globalThis.removeEventListener?.('online', this._online);
+      globalThis.document?.removeEventListener?.('visibilitychange', this._visibility);
+    }
+  }
+
+  return Object.freeze({ create: options => new AppForgeCloudSync(options), AppForgeCloudSync });
+});
+<script>
+(function(){
+'use strict';
+const AF_API='https://appforge-license-api.lalainaadclick.workers.dev';
+let afCloud=null,afReady=false;
+const afStatus=(state)=>{
+ const badge=document.getElementById('afStatus'),detail=document.getElementById('afStatusDetail');
+ if(!badge||!detail)return;
+ const names={unlicensed:'Non activé',offline:'Hors ligne',trial:'Essai actif',licensed:'Licence active',activating:'Activation…',syncing:'Synchronisation…',synced:'Synchronisé',conflict:'Conflit à résoudre', 'remote-available':'Sauvegarde Cloud disponible', 'verification-pending':'Vérification en attente',revoked:'Licence inactive',error:'Erreur Cloud', 'choice-required':'Choix requis'};
+ badge.textContent=names[state.state]||state.state||'État inconnu';
+ detail.textContent=state.error||({offline:'Connexion indisponible. Les données locales restent accessibles.',unlicensed:'Aucun essai ou licence activé sur cet appareil.',trial:'Essai vérifié par le serveur AppForge.',licensed:'Licence vérifiée par le serveur AppForge.',synced:'Synchronisation Cloud terminée. Révision : '+(state.revision??'—'),conflict:'Deux versions ont changé. Aucune donnée n’a été écrasée.', 'remote-available':'Une sauvegarde Cloud existe. Choisissez explicitement la copie à conserver.'}[state.state]||'État de la licence et du Cloud.');
+};
+function afValidateSnapshot(x){
+ if(!x||typeof x!=='object'||!Array.isArray(x.periods)||!x.settings||typeof x.settings.rdc!=='string'||typeof x.settings.up!=='string')throw new Error('La sauvegarde Cloud n’a pas le format Réparti attendu.');
+ const ids=new Set();
+ for(const [i,p] of x.periods.entries()){
+  if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||typeof p.name!=='string'||!p.elec||!p.water)throw new Error('Période Cloud invalide : ligne '+(i+1)+'.');
+  ids.add(p.id);
+  for(const v of [p.elec.amount,p.water.amount])if(!Number.isFinite(Number(v))||Number(v)<0)throw new Error('Montant Cloud invalide dans '+p.name+'.');
+ }
+ return {schemaVersion:1,periods:x.periods,settings:{rdc:x.settings.rdc,up:x.settings.up}};
+}
+function afChoice(message){
+ const answer=prompt(message+'\nTapez LOCAL pour conserver cette copie, CLOUD pour charger la copie distante. Annuler conserve les deux versions sans modification.');
+ if(answer===null)return null;
+ const v=answer.trim().toUpperCase();
+ return v==='LOCAL'?'local':v==='CLOUD'?'remote':null;
+}
+function afCreate(){
+ if(!window.AppForgeCloudSync||!window.localStorage)throw new Error('Client Cloud ou stockage local indisponible.');
+ afCloud=window.AppForgeCloudSync.create({
+  apiBase:AF_API,productId:'REPARTI',
+  data:{
+   getSnapshot:async()=>({schemaVersion:1,periods:db.periods,settings:db.settings}),
+   applySnapshot:async snapshot=>{
+    const safe=afValidateSnapshot(snapshot);
+    db={periods:safe.periods,settings:safe.settings};
+    persist();
+    if($('nameRdc'))$('nameRdc').value=db.settings.rdc;
+    if($('nameUp'))$('nameUp').value=db.settings.up;
+    if(typeof renderDashboard==='function')renderDashboard();
+    if(typeof renderHistory==='function')renderHistory();
+   }
+  },
+  onInitialRemote:async({local,remote})=>{
+   const safe=afValidateSnapshot(remote);
+   if(!local.periods.length)return 'remote';
+   const choice=afChoice('Une sauvegarde Cloud existe ('+safe.periods.length+' période(s)).');
+   return choice;
+  },
+  onConflict:async({local,remote,raced})=>{
+   afValidateSnapshot(local);afValidateSnapshot(remote);
+   return afChoice((raced?'Conflit lors de l’enregistrement. ':'Conflit de synchronisation. ')+'Choisissez la version à conserver.');
+  },
+  onStatus:afStatus,
+  onLicenseRevoked:()=>{afStatus({state:'revoked',error:'Licence expirée ou révoquée. Les données locales sont conservées.'});}
+ });
+ afReady=true;
+}
+async function afAction(action){
+ const buttons=['afActivate','afTrial','afSync'].map(id=>document.getElementById(id)).filter(Boolean);
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  if(!afReady)afCreate();
+  if(action==='activate'){
+   const code=document.getElementById('afLicenseCode').value.trim();
+   if(!code)throw new Error('Saisissez votre code de licence.');
+   const result=await afCloud.activate(code);
+   toast('Licence acceptée par le Worker. '+(result.sync?.state==='synced'?'Cloud synchronisé.':'Vérifiez le statut Cloud.'));
+  }else if(action==='trial'){
+   if(!confirm('Démarrer maintenant l’essai AppForge gratuit de 7 jours pour Réparti ? Le serveur déterminera l’éligibilité et la date d’expiration.'))return;
+   const result=await afCloud.startTrial();
+   toast('Essai traité par le Worker. '+(result.sync?.state==='synced'?'Cloud synchronisé.':'Vérifiez le statut Cloud.'));
+  }else{
+   const result=await afCloud.sync({forceLicenseCheck:true});
+   if(result.state==='remote-available')toast('Sauvegarde Cloud disponible : choisissez LOCAL ou CLOUD dans la demande.');
+   else toast(result.state==='synced'?'Synchronisation terminée.':'État Cloud : '+result.state);
+  }
+ }catch(e){afStatus({state:'error',error:e.message});toast('AppForge V3 : '+e.message);}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+document.getElementById('afActivate')?.addEventListener('click',()=>afAction('activate'));
+document.getElementById('afTrial')?.addEventListener('click',()=>afAction('trial'));
+document.getElementById('afSync')?.addEventListener('click',()=>afAction('sync'));
+try{
+ afCreate();
+ const originalPersist=window.persist;
+ if(typeof originalPersist==='function'){
+  window.persist=function(){originalPersist();if(afCloud&&afReady)afCloud.notifyLocalChange();};
+ }
+ afCloud.checkLicenseStatus().catch(e=>afStatus({state:'error',error:e.message}));
+}catch(e){afStatus({state:'error',error:e.message});}
+})();
 </script>
 </body></html>
