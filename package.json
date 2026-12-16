@@ -1,6 +1,6 @@
 {
   "name": "reparti-android",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "private": true,
   "description": "Application Android Réparti — gestion des charges locatives",
   "scripts": {
