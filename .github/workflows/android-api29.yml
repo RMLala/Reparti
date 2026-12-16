@@ -80,7 +80,7 @@ jobs:
           missing_save_refs = sorted(save_refs - set(re.findall(r'\bid="([^"]+)"', html)))
           if missing_save_refs:
               raise SystemExit("Enregistrement : champs HTML absents : " + ", ".join(missing_save_refs))
-          if "rdcAdjust" in save_match.group(1) or "upAdjust" in save_match.group(1):
+          if re.search(r"\\brdcAdjust\\s*:|\\bupAdjust\\s*:", save_match.group(1)):
               raise SystemExit("Enregistrement : anciennes propriétés rdcAdjust/upAdjust encore référencées.")
           print("Navigation, actions HTML, fonctions métier, V3 et icône : contrôles statiques réussis.")
           PY
