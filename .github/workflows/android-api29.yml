@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: reparti-release-api29-\${{ github.ref }}
+  group: reparti-release-api29-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,38 +21,30 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Validate standalone HTML
         run: |
           test -s index.html
           grep -qi '<!doctype html' index.html
           grep -qi '</html>' index.html
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
-
       - name: Prepare web assets
         run: |
           mkdir -p www
           cp index.html www/index.html
-
       - name: Generate Android project
         run: npx cap add android
-
       - name: Synchronize Capacitor
         run: npx cap sync android
-
       - name: Configure Android API 29
         run: |
           python3 - <<'PY'
@@ -66,18 +58,17 @@ jobs:
           p.write_text(s)
           PY
           grep -n "targetSdkVersion" android/variables.gradle
-
       - name: Configure release signing
         env:
-          ANDROID_KEYSTORE_BASE64: \${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PATH: \${{ runner.temp }}/reparti-release.keystore
-          ANDROID_KEYSTORE_PASSWORD: \${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: \${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: \${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/reparti-release.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "\${!name:-}" ]; then
+            if [ -z "${!name:-}" ]; then
               echo "::error::Secret GitHub manquant : $name"
               exit 1
             fi
@@ -103,13 +94,11 @@ jobs:
               }
           }
           GRADLE
-
       - name: Build signed Release APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
-
       - name: Verify signed APK
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
@@ -118,7 +107,6 @@ jobs:
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
           echo "Signature APK vérifiée."
-
       - name: Publish HTML and Release APK
         uses: actions/upload-artifact@v4
         with:
