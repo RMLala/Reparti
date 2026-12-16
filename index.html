@@ -455,6 +455,7 @@ window.addEventListener('resize',()=>{if(!$('page-dashboard').classList.contains
 $('nameRdc').value=db.settings.rdc;$('nameUp').value=db.settings.up;
 preview();renderDashboard();
 </script>
+<script>
 /*
  * AppForge Cloud client bridge
  * No customer account, email, password, or organization is used.
@@ -823,11 +824,13 @@ preview();renderDashboard();
 
   return Object.freeze({ create: options => new AppForgeCloudSync(options), AppForgeCloudSync });
 });
+</script>
+
 <script>
 (function(){
 'use strict';
 const AF_API='https://appforge-license-api.lalainaadclick.workers.dev';
-let afCloud=null,afReady=false;
+let afCloud=null,afReady=false,afApplyingRemote=false;
 const afStatus=(state)=>{
  const badge=document.getElementById('afStatus'),detail=document.getElementById('afStatusDetail');
  if(!badge||!detail)return;
@@ -860,7 +863,8 @@ function afCreate(){
    applySnapshot:async snapshot=>{
     const safe=afValidateSnapshot(snapshot);
     db={periods:safe.periods,settings:safe.settings};
-    persist();
+    afApplyingRemote=true;
+    try{persist();}finally{afApplyingRemote=false;}
     if($('nameRdc'))$('nameRdc').value=db.settings.rdc;
     if($('nameUp'))$('nameUp').value=db.settings.up;
     if(typeof renderDashboard==='function')renderDashboard();
@@ -911,7 +915,7 @@ try{
  afCreate();
  const originalPersist=window.persist;
  if(typeof originalPersist==='function'){
-  window.persist=function(){originalPersist();if(afCloud&&afReady)afCloud.notifyLocalChange();};
+  window.persist=function(){originalPersist();if(afCloud&&afReady&&!afApplyingRemote)afCloud.notifyLocalChange();};
  }
  afCloud.checkLicenseStatus().catch(e=>afStatus({state:'error',error:e.message}));
 }catch(e){afStatus({state:'error',error:e.message});}
