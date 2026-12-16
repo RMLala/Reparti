@@ -2,7 +2,7 @@
 
 Application web autonome de gestion et de répartition des factures JIRAMA entre deux logements (RDC et 1er étage).
 
-**Version source : 1.6.2**  
+**Version source : 1.6.3**  
 **Technologie :** HTML5, CSS3 et JavaScript natif.  
 **Dépendances externes :** aucune bibliothèque chargée depuis un CDN ; le client AppForge V3 est intégré au fichier HTML.
 
@@ -21,6 +21,7 @@ Application web autonome de gestion et de répartition des factures JIRAMA entre
 - Activation d’une licence ou d’un essai AppForge V3 via le Worker central.
 - Synchronisation des snapshots structurés via D1, avec choix explicite en cas de première restauration ou de conflit.
 - Interface responsive pour ordinateur, tablette et mobile.
+- Icône intégrée au HTML autonome et icône de lancement Android adaptive (API 26+) avec repli vectoriel pour API 23+.
 
 ## Démarrage local
 
@@ -44,7 +45,7 @@ Le déploiement n'exige ni compilation, ni dépendance npm, ni secret GitHub.
 Le workflow `.github/workflows/android-api29.yml` transforme la source HTML en application Android via Capacitor et génère un APK Android **Release signé** avec `targetSdkVersion 29`.
 
 - Déclenchement : push/PR vers `main`, ou lancement manuel dans **Actions**.
-- Artefact : `Reparti-HTML-and-Android-API29-Release`.
+- Artefact : `Reparti-1.6.3-HTML-and-Android-API29-Release`.
 - L'APK est signé avec les secrets Release du dépôt et sa signature est contrôlée avec `apksigner` avant publication de l'artefact.
 - Identifiant Android : `mg.appforge.reparti`.
 

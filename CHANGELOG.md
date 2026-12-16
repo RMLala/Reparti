@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.6.3 — Icône applicative et contrôle qualité
+
+- Ajout d’une icône Réparti intégrée au HTML autonome (favicon et identité visuelle).
+- Ajout de l’icône de lancement Android : adaptive icon à partir d’Android 8 et VectorDrawable de repli pour les versions antérieures.
+- Ajout de contrôles CI sur la cohérence navigation/sections, les actions HTML, les fonctions essentielles et la configuration AppForge V3.
+- Conservation des calculs métier, des données locales et du client AppForge V3 de la version 1.6.2.
+
+
 ## 1.6.2 — Intégration du client AppForge V3
 
 - Intégration du SDK central AppForge V3 dans le HTML autonome.
