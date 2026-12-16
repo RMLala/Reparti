@@ -33,6 +33,21 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Validate inline JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          scripts = re.findall(r"<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script>", html, flags=re.I)
+          if not scripts:
+              raise SystemExit("Aucun script JavaScript intégré trouvé.")
+          for index, script in enumerate(scripts, 1):
+              Path(f"/tmp/reparti-inline-{index}.js").write_text(script)
+          print(f"{len(scripts)} script(s) intégré(s) extrait(s) pour validation.")
+          PY
+          for script in /tmp/reparti-inline-*.js; do node --check "$script"; done
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
