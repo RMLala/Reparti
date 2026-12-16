@@ -74,7 +74,7 @@ jobs:
                       changed = True
                   out.append(line)
               if changed:
-                  path.write_text("\\n".join(out) + "\\n")
+                  path.write_text("\n".join(out) + "\n")
                   updated.append(str(path))
           if updated:
               print("Miroir Maven Central ajouté dans : " + ", ".join(updated))
