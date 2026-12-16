@@ -2,7 +2,7 @@
 
 Application web autonome de gestion et de répartition des factures JIRAMA entre deux logements (RDC et 1er étage).
 
-**Version source : 1.6.0**  
+**Version source : 1.6.1**  
 **Technologie :** HTML5, CSS3 et JavaScript natif.  
 **Dépendances externes :** aucune.
 
@@ -39,11 +39,11 @@ Le déploiement n'exige ni compilation, ni dépendance npm, ni secret GitHub.
 
 ## Build Android API 29
 
-Le workflow `.github/workflows/android-api29.yml` transforme la source HTML en application Android via Capacitor et génère un APK Debug installable avec `targetSdkVersion 29`.
+Le workflow `.github/workflows/android-api29.yml` transforme la source HTML en application Android via Capacitor et génère un APK Android **Release signé** avec `targetSdkVersion 29`.
 
 - Déclenchement : push/PR vers `main`, ou lancement manuel dans **Actions**.
-- Artefact : `Reparti-Android-API29-Debug`.
-- L'APK est signé avec la clé de débogage Android générée par Gradle ; il convient aux tests et à l'installation directe, pas à une publication Play Store.
+- Artefact : `Reparti-HTML-and-Android-API29-Release`.
+- L'APK est signé avec les secrets Release du dépôt et sa signature est contrôlée avec `apksigner` avant publication de l'artefact.
 - Identifiant Android : `mg.appforge.reparti`.
 
 ## Stockage et sauvegardes
@@ -72,7 +72,7 @@ Reparti/
 
 ## Limites techniques connues
 
-Cette version est une application locale mono-utilisateur : elle ne comporte ni backend, ni authentification serveur, ni synchronisation cloud ou multi-utilisateur. GitHub Pages héberge les fichiers statiques mais ne fournit pas ces services.
+Cette version reste Offline-First et mono-utilisateur. L'intégration AppForge V3 (licence, essai 7 jours, Cloud D1) et sa validation en production restent à réaliser ; aucune synchronisation Cloud n'est actuellement active. La collaboration multi-utilisateur est désactivée car le workflow Réparti est conçu pour un seul gestionnaire. GitHub Pages héberge les fichiers statiques mais ne fournit pas ces services.
 
 Le partage natif de fichiers et l'accès au sélecteur de dossiers dépendent des capacités et des permissions du navigateur. L'export JSON reste la solution de sauvegarde portable.
 
