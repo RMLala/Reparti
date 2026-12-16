@@ -39,7 +39,7 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text()
-          scripts = re.findall(r"<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script>", html, flags=re.I)
+          scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.I | re.S)
           if not scripts:
               raise SystemExit("Aucun script JavaScript intégré trouvé.")
           for index, script in enumerate(scripts, 1):
