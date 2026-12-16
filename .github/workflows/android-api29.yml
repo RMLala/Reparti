@@ -32,7 +32,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -41,7 +40,7 @@ jobs:
           java-version: "21"
 
       - name: Install Capacitor
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Prepare web assets
         run: |
@@ -61,7 +60,7 @@ jobs:
           p = Path("android/variables.gradle")
           s = p.read_text()
           import re
-          s, n = re.subn(r"targetSdkVersion\\s*=\\s*\\d+", "targetSdkVersion = 29", s)
+          s, n = re.subn(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 29", s)
           if n == 0:
               raise SystemExit("targetSdkVersion introuvable dans android/variables.gradle")
           p.write_text(s)
