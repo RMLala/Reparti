@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.6.4 — Correction de l’enregistrement des périodes
+
+- Correction du bouton Enregistrer : suppression des anciennes références aux champs `rdcAdjust` et `upAdjust` absents du formulaire.
+- Contrôle préalable des champs nécessaires et message explicite en cas de formulaire incomplet.
+- Ajout d’un contrôle CI de cohérence entre les champs lus par la sauvegarde et les identifiants HTML.
+- Conservation des calculs de présence temporaire et des répartitions eau/électricité.
+
+
 ## 1.6.3 — Icône applicative et contrôle qualité
 
 - Ajout d’une icône Réparti intégrée au HTML autonome (favicon et identité visuelle).
