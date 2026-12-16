@@ -263,6 +263,9 @@ function preview(){
 }
 ['mainOld','mainNew','rdcOld','rdcNew','upOld','upNew','elecAmount','waterAmount','elecDateFrom','elecDateTo','waterDateFrom','waterDateTo','rdcPeople','upPeople'].forEach(id=>$(id).addEventListener('input',preview));
 function getPeriodData(){
+ const requiredIds=['periodName','elecAmount','elecDateFrom','elecDateTo','elecInvoiceRef','waterDateFrom','waterDateTo','waterInvoiceRef','rdcPeople','upPeople','mainOld','mainNew','rdcOld','rdcNew'];
+ const missing=requiredIds.filter(id=>!$(id));
+ if(missing.length)throw Error('Enregistrement impossible : champ(s) absent(s) de l’écran ('+missing.join(', ')+'). Rechargez l’application et réessayez.');
  const c=calc();if(!$('periodName').value.trim())throw Error('Veuillez saisir le libellé de la période.');
  if(!c.valid)throw Error('Index invalides ou manquants : vérifiez le compteur général et le sous-compteur RDC.');
  if(c.gap<-.001)throw Error('La somme des sous-compteurs dépasse le compteur général. Corrigez les index avant l’enregistrement.');if(c.wa>0&&c.peopleTotal<=0)throw Error('Le nombre total de personnes doit être supérieur à zéro pour répartir la facture d’eau.');if(c.total===0&&Number($('elecAmount').value)>0)throw Error('La consommation électrique est nulle : impossible de répartir une facture positive au prorata des kWh. Vérifiez les index.');
@@ -270,7 +273,7 @@ function getPeriodData(){
  const old=editingId?db.periods.find(x=>x.id===editingId):null;
  return{id:editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())),name:$('periodName').value.trim(),
  elec:{from:$('elecDateFrom').value,to:$('elecDateTo').value,invoiceRef:$('elecInvoiceRef').value.trim(),amount:Number($('elecAmount').value)||0,mainOld:num('mainOld'),mainNew:num('mainNew'),total:c.total,rdcOld:num('rdcOld'),rdcNew:num('rdcNew'),rdc:c.r,upOld:num('upOld'),upNew:num('upNew'),up:c.u,gap:c.gap,hasUpReading:c.hasU,allocRdc:c.ar,allocUp:c.au,payRdc:c.er,payUp:c.eu,refRdc:old?.elec.refRdc||'',refUp:old?.elec.refUp||''},
- water:{from:$('waterDateFrom').value,to:$('waterDateTo').value,invoiceRef:$('waterInvoiceRef').value.trim(),amount:c.wa,rdcPeople:Number($('rdcPeople').value)||0,upPeople:Number($('upPeople').value)||0,rdcAdjust:Number($('rdcAdjust').value)||0,upAdjust:Number($('upAdjust').value)||0,rdcCount:c.rdcCount,upCount:c.upCount,peopleTotal:c.peopleTotal,waterDays:c.waterDays,rdcAdjustment:c.rdcAdjustment,upAdjustment:c.upAdjustment,events:JSON.parse(JSON.stringify(temporaryEvents)),payRdc:c.wr,payUp:c.wu,refRdc:old?.water.refRdc||'',refUp:old?.water.refUp||''},created:old?.created||new Date().toISOString()};
+ water:{from:$('waterDateFrom').value,to:$('waterDateTo').value,invoiceRef:$('waterInvoiceRef').value.trim(),amount:c.wa,rdcPeople:Number($('rdcPeople').value)||0,upPeople:Number($('upPeople').value)||0,rdcCount:c.rdcCount,upCount:c.upCount,peopleTotal:c.peopleTotal,waterDays:c.waterDays,rdcAdjustment:c.rdcAdjustment,upAdjustment:c.upAdjustment,events:JSON.parse(JSON.stringify(temporaryEvents)),payRdc:c.wr,payUp:c.wu,refRdc:old?.water.refRdc||'',refUp:old?.water.refUp||''},created:old?.created||new Date().toISOString()};
 }
 function resetEditor(){editingId=null;$('savePeriod').textContent='Enregistrer la période';}
 function startNewPeriod(){
