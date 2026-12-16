@@ -73,6 +73,15 @@ jobs:
               raise SystemExit("Configuration AppForge V3 REPARTI absente.")
           if 'rel="icon"' not in html or 'aria-label="Icône Réparti"' not in html:
               raise SystemExit("Icône HTML Réparti absente.")
+          save_match = re.search(r"function getPeriodData\(\)\s*\{([\s\S]*?)\n\}", scripts)
+          if not save_match:
+              raise SystemExit("Fonction getPeriodData introuvable.")
+          save_refs = set(re.findall(r"\$\('([^']+)'\)", save_match.group(1)))
+          missing_save_refs = sorted(save_refs - set(re.findall(r'\bid="([^"]+)"', html)))
+          if missing_save_refs:
+              raise SystemExit("Enregistrement : champs HTML absents : " + ", ".join(missing_save_refs))
+          if re.search(r"\brdcAdjust\s*:|\bupAdjust\s*:", save_match.group(1)):
+              raise SystemExit("Enregistrement : anciennes propriétés rdcAdjust/upAdjust encore référencées.")
           print("Navigation, actions HTML, fonctions métier, V3 et icône : contrôles statiques réussis.")
           PY
 
