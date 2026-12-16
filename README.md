@@ -37,6 +37,15 @@ Le workflow `.github/workflows/deploy.yml` vérifie la présence du fichier `ind
 
 Le déploiement n'exige ni compilation, ni dépendance npm, ni secret GitHub.
 
+## Build Android API 29
+
+Le workflow `.github/workflows/android-api29.yml` transforme la source HTML en application Android via Capacitor et génère un APK Debug installable avec `targetSdkVersion 29`.
+
+- Déclenchement : push/PR vers `main`, ou lancement manuel dans **Actions**.
+- Artefact : `Reparti-Android-API29-Debug`.
+- L'APK est signé avec la clé de débogage Android générée par Gradle ; il convient aux tests et à l'installation directe, pas à une publication Play Store.
+- Identifiant Android : `mg.appforge.reparti`.
+
 ## Stockage et sauvegardes
 
 - Les données métier sont stockées dans le `localStorage` du navigateur et du profil utilisateur courant.
@@ -51,8 +60,11 @@ Le déploiement n'exige ni compilation, ni dépendance npm, ni secret GitHub.
 Reparti/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml  # Validation et déploiement GitHub Pages
-├── index.html          # Application complète (HTML + CSS + JavaScript)
+│       ├── deploy.yml          # Validation et déploiement GitHub Pages
+│       └── android-api29.yml   # Build APK Android API 29
+├── capacitor.config.json # Configuration Capacitor Android
+├── package.json          # Dépendances du build Android
+├── index.html            # Application complète (HTML + CSS + JavaScript)
 ├── README.md           # Présentation et instructions
 ├── CHANGELOG.md        # Historique des versions du dépôt
 └── .gitignore          # Fichiers locaux à ne pas versionner
