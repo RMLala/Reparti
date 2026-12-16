@@ -52,7 +52,7 @@ jobs:
           import re
           p = Path("android/variables.gradle")
           s = p.read_text()
-          s, n = re.subn(r"targetSdkVersion\\s*=\\s*\\d+", "targetSdkVersion = 29", s)
+          s, n = re.subn(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 29", s)
           if n == 0:
               raise SystemExit("targetSdkVersion introuvable dans android/variables.gradle")
           p.write_text(s)
