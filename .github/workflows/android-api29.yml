@@ -1,0 +1,84 @@
+name: Android API 29 APK
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-api29-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Réparti Android APK (API 29)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate standalone source
+        run: |
+          test -f index.html
+          grep -qi '<!doctype html' index.html
+          grep -qi '</html>' index.html
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Capacitor
+        run: npm install
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Synchronize Capacitor
+        run: npx cap sync android
+
+      - name: Set Android compatibility
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/variables.gradle")
+          s = p.read_text()
+          import re
+          s, n = re.subn(r"targetSdkVersion\\s*=\\s*\\d+", "targetSdkVersion = 29", s)
+          if n == 0:
+              raise SystemExit("targetSdkVersion introuvable dans android/variables.gradle")
+          p.write_text(s)
+          print("targetSdkVersion configuré à 29")
+          PY
+          grep -n "targetSdkVersion" android/variables.gradle
+
+      - name: Build installable Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reparti-Android-API29-Debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
