@@ -4,7 +4,7 @@ Date : 16 décembre 2026
 Dépôt : `RMLala/Reparti`  
 Branche de travail : `feature/android-api29-apk`  
 Application Android : `mg.appforge.reparti`  
-Product ID envisagé : `REPARTI` (à confirmer dans D1 avant activation)
+Product ID client : `REPARTI` (à vérifier dans D1 avant mise en service)
 
 ## Résumé
 
@@ -20,9 +20,9 @@ La source métier 1.6.0 a été conservée. La révision 1.6.1 corrige les méta
 | Calculs et règles métier | Conservés | Pas de réécriture des règles de répartition dans cette correction. |
 | Import JSON | Développée | Contrôle taille, structure, identifiants uniques et montants non négatifs ; restauration confirmée avant remplacement. |
 | À propos & Support | Développée | Signature AppForge Studio, Made in Madagascar, version et contact support ajoutés. |
-| Licence AppForge V3 | Non intégrée | Le client ne possède pas encore l'écran d'activation, l'essai serveur de 168 h ni le contrôle de statut. |
-| AppForge Cloud D1 | Non intégré | Pas de snapshot, de reprise réseau ni de gestion de conflits dans l'application actuelle. |
-| Android Keystore | Non intégré | Aucun adaptateur natif sécurisé `window.AppForgeNativeStorage` livré dans cette application. |
+| Licence AppForge V3 | Intégrée côté client, non vérifiée en production | Écran d'activation/essai, contrôle de statut et Worker central intégrés ; éligibilité du Product ID à vérifier dans D1. |
+| AppForge Cloud D1 | Intégrée côté client, recette en attente | SDK snapshots D1, renouvellement de jeton, reprise réseau et choix explicite initial/conflit intégrés ; tests Worker de production non exécutés. |
+| Android Keystore | Non intégré | Le SDK utilise localStorage ; l'adaptateur natif `window.AppForgeNativeStorage` reste à développer. |
 | R2 | Non requis actuellement | L'application ne synchronise que des données structurées ; aucun fichier binaire métier ne justifie R2. |
 | Collaboration Workspace | Désactivée | Réparti est un outil mono-gestionnaire ; les deux logements ne sont pas des comptes utilisateurs. |
 | PIN / biométrie | Non développé | Aucun verrouillage local dédié dans la source actuelle. |
@@ -48,4 +48,4 @@ La source métier 1.6.0 a été conservée. La révision 1.6.1 corrige les méta
 5. Tester activation, essai 168 h, expiration, révocation, Cloud hors ligne/reprise et conflit avec le Worker de production.
 6. Tester l'APK sur appareil Android API 29 ; la compilation CI seule ne prouve pas le lancement fonctionnel.
 
-**Conclusion :** la livraison HTML + APK Release API 29 est techniquement construite sur le commit de référence. La version 1.6.1 apporte des corrections locales. La conformité AppForge V3 complète n'est pas certifiée : les fonctions de licence/Cloud et les preuves de production restent à intégrer et tester.
+**Conclusion :** la livraison HTML + APK Release API 29 est techniquement construite sur le commit de référence. La version 1.6.1 apporte des corrections locales. Le client licence/Cloud V3 est désormais intégré à la source HTML. La conformité V3 complète n'est pas certifiée : politique D1, tests de production, stockage Android Keystore et validation APK restent à réaliser.
