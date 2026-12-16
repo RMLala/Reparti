@@ -4,7 +4,7 @@ Application web autonome de gestion et de répartition des factures JIRAMA entre
 
 **Version source : 1.6.1**  
 **Technologie :** HTML5, CSS3 et JavaScript natif.  
-**Dépendances externes :** aucune.
+**Dépendances externes :** aucune bibliothèque chargée depuis un CDN ; le client AppForge V3 est intégré au fichier HTML.
 
 ## Fonctionnalités présentes dans cette version
 
@@ -18,6 +18,8 @@ Application web autonome de gestion et de répartition des factures JIRAMA entre
 - Génération et téléchargement d'un décompte partageable (PNG), avec partage natif lorsque le navigateur le permet.
 - Export et restauration des données au format JSON.
 - Paramétrage des libellés des logements.
+- Activation d’une licence ou d’un essai AppForge V3 via le Worker central.
+- Synchronisation des snapshots structurés via D1, avec choix explicite en cas de première restauration ou de conflit.
 - Interface responsive pour ordinateur, tablette et mobile.
 
 ## Démarrage local
@@ -72,7 +74,7 @@ Reparti/
 
 ## Limites techniques connues
 
-Cette version reste Offline-First et mono-utilisateur. L'intégration AppForge V3 (licence, essai 7 jours, Cloud D1) et sa validation en production restent à réaliser ; aucune synchronisation Cloud n'est actuellement active. La collaboration multi-utilisateur est désactivée car le workflow Réparti est conçu pour un seul gestionnaire. GitHub Pages héberge les fichiers statiques mais ne fournit pas ces services.
+Cette version reste Offline-First et mono-utilisateur. Le client AppForge V3 est intégré : activation/essai serveur, vérification de statut et snapshots D1. La validation en production du Product ID et de la politique Cloud D1 reste obligatoire. Le stockage Android Keystore n'est pas encore intégré ; le SDK utilise le stockage local navigateur comme repli. La collaboration multi-utilisateur reste désactivée car Réparti est conçu pour un seul gestionnaire. GitHub Pages héberge les fichiers statiques mais ne fournit pas ces services.
 
 Le partage natif de fichiers et l'accès au sélecteur de dossiers dépendent des capacités et des permissions du navigateur. L'export JSON reste la solution de sauvegarde portable.
 
