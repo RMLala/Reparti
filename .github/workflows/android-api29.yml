@@ -1,0 +1,183 @@
+name: Réparti — HTML + Android API 29 Release
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reparti-release-api29-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-release:
+    name: Build HTML and signed Android Release (API 29)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate standalone HTML
+        run: |
+          test -s index.html
+          grep -qi '<!doctype html' index.html
+          grep -qi '</html>' index.html
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate inline JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.I | re.S)
+          if not scripts:
+              raise SystemExit("Aucun script JavaScript intégré trouvé.")
+          for index, script in enumerate(scripts, 1):
+              Path(f"/tmp/reparti-inline-{index}.js").write_text(script)
+          print(f"{len(scripts)} script(s) intégré(s) extrait(s) pour validation.")
+          PY
+          for script in /tmp/reparti-inline-*.js; do node --check "$script"; done
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Synchronize Capacitor
+        run: npx cap sync android
+
+      - name: Configure Maven Central mirror
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
+          updated = []
+          for path in Path("android").rglob("*.gradle*"):
+              text = path.read_text()
+              if "mavenCentral()" not in text:
+                  continue
+              lines = text.splitlines()
+              out = []
+              changed = False
+              for line in lines:
+                  if "mavenCentral()" in line and mirror not in line:
+                      indent = line[:len(line) - len(line.lstrip())]
+                      out.append(indent + mirror)
+                      changed = True
+                  out.append(line)
+              if changed:
+                  path.write_text("\n".join(out) + "\n")
+                  updated.append(str(path))
+          if updated:
+              print("Miroir Maven Central ajouté dans : " + ", ".join(updated))
+          else:
+              print("Aucun appel mavenCentral() explicite : étape ignorée, sans bloquer le build.")
+          PY
+
+      - name: Configure Android API 29
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/variables.gradle")
+          lines = p.read_text().splitlines()
+          found = False
+          for i, line in enumerate(lines):
+              if "targetSdkVersion" in line and "=" in line:
+                  indent = line[:len(line) - len(line.lstrip())]
+                  lines[i] = indent + "targetSdkVersion = 29"
+                  found = True
+          if not found:
+              raise SystemExit("targetSdkVersion introuvable dans android/variables.gradle")
+          p.write_text("\n".join(lines) + "\n")
+          PY
+          grep -n "targetSdkVersion" android/variables.gradle
+
+      - name: Configure release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PATH: ${{ runner.temp }}/reparti-release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Secret GitHub manquant : $name"
+              exit 1
+            fi
+          done
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("KEYSTORE_PATH"))
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                      minifyEnabled false
+                  }
+              }
+          }
+          GRADLE
+
+      - name: Build signed Release APK
+        working-directory: android
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/reparti-release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Verify signed APK
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          echo "Signature APK vérifiée."
+
+      - name: Publish HTML and Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reparti-HTML-and-Android-API29-Release
+          path: |
+            index.html
+            android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
