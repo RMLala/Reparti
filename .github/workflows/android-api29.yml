@@ -57,15 +57,20 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
           p = Path("android/settings.gradle")
-          s = p.read_text()
+          lines = p.read_text().splitlines()
           mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
-          pattern = r'(?m)^([ \\t]*)mavenCentral\\(\\)[ \\t]*$'
-          s, count = re.subn(pattern, lambda m: m.group(1) + mirror + "\\n" + m.group(1) + "mavenCentral()", s)
-          if count < 1:
+          out = []
+          count = 0
+          for line in lines:
+              if line.strip() == "mavenCentral()":
+                  indent = line[:len(line) - len(line.lstrip())]
+                  out.append(indent + mirror)
+                  count += 1
+              out.append(line)
+          if count == 0:
               raise SystemExit("Aucun dépôt mavenCentral() trouvé dans android/settings.gradle")
-          p.write_text(s)
+          p.write_text("\n".join(out) + "\n")
           print(f"Miroir Maven Central ajouté devant {count} dépôt(s).")
           PY
 
@@ -73,13 +78,17 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
           p = Path("android/variables.gradle")
-          s = p.read_text()
-          s, n = re.subn(r"targetSdkVersion\\s*=\\s*\\d+", "targetSdkVersion = 29", s)
-          if n == 0:
+          lines = p.read_text().splitlines()
+          found = False
+          for i, line in enumerate(lines):
+              if "targetSdkVersion" in line and "=" in line:
+                  indent = line[:len(line) - len(line.lstrip())]
+                  lines[i] = indent + "targetSdkVersion = 29"
+                  found = True
+          if not found:
               raise SystemExit("targetSdkVersion introuvable dans android/variables.gradle")
-          p.write_text(s)
+          p.write_text("\n".join(lines) + "\n")
           PY
           grep -n "targetSdkVersion" android/variables.gradle
 
