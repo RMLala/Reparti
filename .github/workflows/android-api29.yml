@@ -58,15 +58,15 @@ jobs:
           sections = set(re.findall(r'<section id="page-([^"]+)"', html))
           if not pages or pages != sections:
               raise SystemExit(f"Navigation incohérente : boutons={sorted(pages)}, sections={sorted(sections)}")
-          scripts = "\\n".join(re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.I | re.S))
-          functions = set(re.findall(r"(?:async\\s+)?function\\s+([A-Za-z_$][\\w$]*)\\s*\\(", scripts))
-          globals_ = set(re.findall(r"window\\.([A-Za-z_$][\\w$]*)\\s*=", scripts))
+          scripts = "\n".join(re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.I | re.S))
+          functions = set(re.findall(r"(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(", scripts))
+          globals_ = set(re.findall(r"window\.([A-Za-z_$][\w$]*)\s*=", scripts))
           for handler in re.findall(r'onclick="([^"]+)"', html):
-              match = re.match(r"\\s*([A-Za-z_$][\\w$]*)\\s*\\(", handler)
+              match = re.match(r"\s*([A-Za-z_$][\w$]*)\s*\(", handler)
               if match and match.group(1) not in functions | globals_:
                   raise SystemExit(f"Action HTML sans fonction : {match.group(1)}")
           required = ["calc", "tenantAmounts", "renderDashboard", "renderHistory", "makeShare", "afActivate", "afTrial", "afSync"]
-          missing = [name for name in required if not re.search(r"\\b" + re.escape(name) + r"\\b", scripts + html)]
+          missing = [name for name in required if not re.search(r"\b" + re.escape(name) + r"\b", scripts + html)]
           if missing:
               raise SystemExit("Fonctions/commandes essentielles absentes : " + ", ".join(missing))
           if "appforge-license-api.lalainaadclick.workers.dev" not in html or "productId:'REPARTI'" not in html:
