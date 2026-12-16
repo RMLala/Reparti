@@ -57,21 +57,29 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("android/settings.gradle")
-          lines = p.read_text().splitlines()
+
           mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
-          out = []
-          count = 0
-          for line in lines:
-              if line.strip() == "mavenCentral()":
-                  indent = line[:len(line) - len(line.lstrip())]
-                  out.append(indent + mirror)
-                  count += 1
-              out.append(line)
-          if count == 0:
-              raise SystemExit("Aucun dépôt mavenCentral() trouvé dans android/settings.gradle")
-          p.write_text("\n".join(out) + "\n")
-          print(f"Miroir Maven Central ajouté devant {count} dépôt(s).")
+          updated = []
+          for path in Path("android").rglob("*.gradle*"):
+              text = path.read_text()
+              if "mavenCentral()" not in text:
+                  continue
+              lines = text.splitlines()
+              out = []
+              changed = False
+              for line in lines:
+                  if "mavenCentral()" in line and mirror not in line:
+                      indent = line[:len(line) - len(line.lstrip())]
+                      out.append(indent + mirror)
+                      changed = True
+                  out.append(line)
+              if changed:
+                  path.write_text("\\n".join(out) + "\\n")
+                  updated.append(str(path))
+          if updated:
+              print("Miroir Maven Central ajouté dans : " + ", ".join(updated))
+          else:
+              print("Aucun appel mavenCentral() explicite : étape ignorée, sans bloquer le build.")
           PY
 
       - name: Configure Android API 29
