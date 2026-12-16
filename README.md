@@ -2,7 +2,7 @@
 
 Application web autonome de gestion et de répartition des factures JIRAMA entre deux logements (RDC et 1er étage).
 
-**Version source : 1.6.1**  
+**Version source : 1.6.2**  
 **Technologie :** HTML5, CSS3 et JavaScript natif.  
 **Dépendances externes :** aucune bibliothèque chargée depuis un CDN ; le client AppForge V3 est intégré au fichier HTML.
 
