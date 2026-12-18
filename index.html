@@ -14,7 +14,7 @@
 @media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:-260px;top:0;bottom:0;width:245px;transition:.2s}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.content{padding:22px 18px}.topbar{padding:0 18px}}
 @media(max-width:600px){.form-grid,.split{grid-template-columns:minmax(0,1fr)}.tenant-card .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{height:62px}.pagehead{flex-direction:column}.pagehead h1{font-size:22px}.kpis{gap:9px}.kpis>.card{min-height:130px;padding:14px}.kpi-icon{right:12px;top:12px}.card{padding:14px}.kpi-value{font-size:21px}.form-grid,.split,.share-columns{grid-template-columns:1fr}.tenant-card .form-grid{grid-template-columns:1fr 1fr}.tenant-card .field label{min-height:34px}.bill-grid{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}.top-actions .pill{display:none}.content{padding:18px 12px 35px}}
 .version-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eef2ff;color:#4056b5;font-size:11px;font-weight:800;white-space:nowrap}
-.avg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.avg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.consumption-chart{margin-top:16px}.reading-dates{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .history-filters{margin-bottom:14px}.history-filters .form-grid{grid-template-columns:2fr 1fr 1fr 1fr 1.2fr}
 .history-filters .actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
 @media(max-width:850px){.history-filters .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -36,7 +36,7 @@
  <div class="side-note">Données enregistrées sur cet appareil.<br><br><b>Conseil :</b> exportez régulièrement une sauvegarde JSON pour conserver vos historiques.</div>
 </aside>
 <main class="main">
- <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn small mobile-menu" id="menuBtn">☰</button><div><div class="crumb">GESTION IMMOBILIÈRE / CHARGES · RÉPARTI v1.6.4</div><strong id="topTitle">Vue d'ensemble</strong></div></div><div class="top-actions"><span class="pill">2 logements · RDC & 1er étage</span><span class="version-pill">Réparti v1.6.4</span><span class="muted" id="today"></span></div></header>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn small mobile-menu" id="menuBtn">☰</button><div><div class="crumb">GESTION IMMOBILIÈRE / CHARGES · RÉPARTI v1.6.5</div><strong id="topTitle">Vue d'ensemble</strong></div></div><div class="top-actions"><span class="pill">2 logements · RDC & 1er étage</span><span class="version-pill">Réparti v1.6.5</span><span class="muted" id="today"></span></div></header>
  <div class="content">
   <section id="page-dashboard">
    <div class="pagehead"><div><h1>Vue d'ensemble</h1><div class="sub">Suivez les consommations, répartitions et paiements des deux locataires.</div></div><button class="btn primary" onclick="showPage('new')">＋ Saisir une facture</button></div>
@@ -55,9 +55,10 @@
    <div class="grid two">
     <div class="card"><h3 class="section-title">Évolution des montants par période</h3><div class="chart-wrap"><canvas id="historyChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#4263eb"></i>RDC</span><span><i class="dot" style="background:#13a8a8"></i>1er étage</span></div></div>
     <div class="grid avg-grid">
-    <div class="card"><div class="kpi-label">Consommation moyenne électricité — RDC</div><div class="kpi-value" id="avgRdc">—</div><div class="kpi-foot" id="avgRdcFoot">Moyenne par période enregistrée</div></div>
-    <div class="card"><div class="kpi-label">Consommation moyenne électricité — 1er étage</div><div class="kpi-value" id="avgUp">—</div><div class="kpi-foot" id="avgUpFoot">Moyenne par période enregistrée</div></div>
+    <div class="card"><div class="kpi-label">Moyenne journalière — RDC</div><div class="kpi-value" id="avgRdc">—</div><div class="kpi-foot" id="avgRdcFoot">kWh par jour</div></div>
+    <div class="card"><div class="kpi-label">Moyenne journalière — 1er étage</div><div class="kpi-value" id="avgUp">—</div><div class="kpi-foot" id="avgUpFoot">kWh par jour</div></div>
    </div>
+   <div class="card consumption-chart"><h3 class="section-title">Évolution de la consommation par logement (kWh)</h3><div class="chart-wrap"><canvas id="consumptionChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#4263eb"></i>RDC</span><span><i class="dot" style="background:#13a8a8"></i>1er étage</span></div></div>
    <div class="card"><h3 class="section-title">Dernière répartition</h3><div id="lastSplit"><div class="empty"><b>Aucune donnée</b>Ajoutez votre première facture pour afficher la répartition.</div></div></div>
    </div>
    <div class="card" style="margin-top:16px"><h3 class="section-title">Périodes récentes</h3><div class="table-wrap" id="recentTable"></div></div>
@@ -84,11 +85,11 @@
       <div class="tenant-card"><h4>🏠 RDC</h4><div class="form-grid">
        <div class="field"><label>Ancien index *</label><input type="number" min="0" step=".01" id="rdcOld" value="3686"></div>
        <div class="field"><label>Nouvel index *</label><input type="number" min="0" step=".01" id="rdcNew" value="3765"></div>
-      </div></div>
+      </div><div class="form-grid reading-dates"><div class="field"><label>Date ancien index RDC</label><input type="date" id="rdcReadFrom"></div><div class="field"><label>Date nouvel index RDC</label><input type="date" id="rdcReadTo"></div></div><small class="muted">Par défaut, les dates générales sont reprises. Modifiez-les si le relevé a été effectué à une autre date.</small></div>
       <div class="tenant-card"><h4>🏢 1er étage</h4><div class="form-grid">
        <div class="field"><label>Ancien index</label><input type="number" min="0" step=".01" id="upOld" placeholder="Non relevé"></div>
        <div class="field"><label>Nouvel index</label><input type="number" min="0" step=".01" id="upNew" placeholder="Non relevé"></div>
-      </div><small class="muted">Laissez les deux champs vides si aucun relevé n'est disponible. À la prochaine période, saisissez les index réels.</small></div>
+      </div><div class="form-grid reading-dates"><div class="field"><label>Date ancien index étage</label><input type="date" id="upReadFrom"></div><div class="field"><label>Date nouvel index étage</label><input type="date" id="upReadTo"></div></div><small class="muted">Si le relevé commence après le début général, la moyenne journalière est extrapolée sur les jours manquants et identifiée comme estimation.</small></div>
      </div>
      <div id="elecPreview" class="preview"></div>
     </div>
@@ -175,7 +176,7 @@
   <p class="sub">Worker central : appforge-license-api.lalainaadclick.workers.dev. Les données locales sont conservées en cas d’expiration, de révocation ou d’indisponibilité du service. La première restauration Cloud et les conflits demandent un choix explicite.</p>
   <p class="sub"><strong>Stockage Android :</strong> cette version utilise le stockage local du navigateur comme solution de repli. L’adaptateur Android Keystore reste à intégrer avant de considérer le stockage des jetons comme renforcé sur APK.</p>
  </div>
-</div><div class="form-section"><h3>À propos &amp; Support</h3><div class="preview"><div style="display:flex;align-items:center;gap:12px"><div class="logo">R</div><div><strong>Réparti</strong><div class="muted">Gestion des charges locatives · Version 1.6.4</div></div></div><p><strong>AppForge Studio</strong> · Made in Madagascar</p><p class="sub">Application autonome de répartition des factures JIRAMA entre logements. Les données métier restent enregistrées localement sur cet appareil.</p><p><strong>Support :</strong> <a href="mailto:lalainaadclick@gmail.com">lalainaadclick@gmail.com</a></p><p class="sub">Confidentialité : les périodes, index, montants et références de paiement sont conservés dans le stockage local du navigateur. Exportez régulièrement une sauvegarde JSON et conservez-la dans un emplacement sûr. La synchronisation Cloud est proposée après activation d’un essai ou d’une licence AppForge V3. Les données restent locales en cas d’indisponibilité du Worker.</p></div></div><div class="form-section"><h3>Règles de calcul</h3><ul class="sub"><li>Électricité : consommation des sous-compteurs + partage égal de l'écart avec le compteur général.</li><li>Montant électricité : réparti au prorata des kWh attribués à chaque logement.</li><li>Eau : prorata des effectifs équivalents corrigés des jours réels de présence et d'absence.</li><li>Arrondis : montants en Ariary entiers ; le dernier logement reçoit le reliquat d'arrondi pour garantir le total exact.</li></ul></div>
+</div><div class="form-section"><h3>À propos &amp; Support</h3><div class="preview"><div style="display:flex;align-items:center;gap:12px"><div class="logo">R</div><div><strong>Réparti</strong><div class="muted">Gestion des charges locatives · Version 1.6.5</div></div></div><p><strong>AppForge Studio</strong> · Made in Madagascar</p><p class="sub">Application autonome de répartition des factures JIRAMA entre logements. Les données métier restent enregistrées localement sur cet appareil.</p><p><strong>Support :</strong> <a href="mailto:lalainaadclick@gmail.com">lalainaadclick@gmail.com</a></p><p class="sub">Confidentialité : les périodes, index, montants et références de paiement sont conservés dans le stockage local du navigateur. Exportez régulièrement une sauvegarde JSON et conservez-la dans un emplacement sûr. La synchronisation Cloud est proposée après activation d’un essai ou d’une licence AppForge V3. Les données restent locales en cas d’indisponibilité du Worker.</p></div></div><div class="form-section"><h3>Règles de calcul</h3><ul class="sub"><li>Électricité : les index de chaque sous-compteur sont associés à leurs dates réelles ; si un relevé ne couvre pas toute la période générale, la moyenne journalière est extrapolée sur les jours manquants et signalée comme estimation.</li><li>Écart entre sous-compteurs et compteur général : partage égal de l'écart lorsque les deux sous-compteurs sont disponibles ; à défaut, le solde est attribué au logement sans relevé.</li><li>Montant électricité : réparti au prorata des kWh attribués à chaque logement.</li><li>Eau : prorata des effectifs équivalents corrigés des jours réels de présence et d'absence.</li><li>Arrondis : montants en Ariary entiers ; le dernier logement reçoit le reliquat d'arrondi pour garantir le total exact.</li></ul></div>
    </div>
   </section>
  </div>
@@ -208,10 +209,16 @@ window.removeTemporaryEvent=(side,i)=>{temporaryEvents[side].splice(i,1);renderE
 $('addEvent').onclick=()=>{const side=$('eventTenant').value,type=$('eventType').value,people=Math.max(1,Math.floor(Number($('eventPeople').value)||1)),from=$('eventFrom').value,to=$('eventTo').value;if(!from||!to||to<=from){toast('Dates invalides : la date de fin doit être postérieure à la date de début.');return}if(!overlapDays(from,to,$('waterDateFrom').value||from,$('waterDateTo').value||to)){toast('Cet événement est hors de la période de facturation eau.');return}temporaryEvents[side].push({type,people,from,to,note:$('eventNote').value.trim()});$('eventFrom').value='';$('eventTo').value='';$('eventNote').value='';$('eventPeople').value=1;renderEvents();preview()};
 function calc(){
  const mainOld=num('mainOld'),mainNew=num('mainNew'),rOld=num('rdcOld'),rNew=num('rdcNew'),uOld=num('upOld'),uNew=num('upNew');
+ const periodFrom=$('elecDateFrom').value,periodTo=$('elecDateTo').value,periodDays=periodFrom&&periodTo?daysBetween(periodFrom,periodTo):0;
+ const rFrom=$('rdcReadFrom')?.value||periodFrom,rTo=$('rdcReadTo')?.value||periodTo,uFrom=$('upReadFrom')?.value||periodFrom,uTo=$('upReadTo')?.value||periodTo;
  let total=(mainOld!=null&&mainNew!=null)?mainNew-mainOld:null;
- let r=(rOld!=null&&rNew!=null)?rNew-rOld:null;
- let u=(uOld!=null&&uNew!=null)?uNew-uOld:null;
- let hasU=u!==null,valid=total!==null&&r!==null&&total>=0&&r>=0&&(!hasU||u>=0);
+ let rMeasured=(rOld!=null&&rNew!=null)?rNew-rOld:null,uMeasured=(uOld!=null&&uNew!=null)?uNew-uOld:null;
+ const rDays=rFrom&&rTo?daysBetween(rFrom,rTo):0,uDays=uFrom&&uTo?daysBetween(uFrom,uTo):0;
+ let r=rMeasured!==null&&rDays>0&&periodDays>0?rMeasured/rDays*periodDays:rMeasured;
+ let u=uMeasured!==null&&uDays>0&&periodDays>0?uMeasured/uDays*periodDays:uMeasured;
+ const rEstimated=rMeasured!==null&&(rFrom!==periodFrom||rTo!==periodTo),uEstimated=uMeasured!==null&&(uFrom!==periodFrom||uTo!==periodTo);
+ const uMissingBeforeDays=uMeasured!==null&&uFrom>periodFrom?daysBetween(periodFrom,uFrom):0,uMissingAfterDays=uMeasured!==null&&uTo<periodTo?daysBetween(uTo,periodTo):0,uDaily=uMeasured!==null&&uDays>0?uMeasured/uDays:0,uEstimatedBefore=uDaily*uMissingBeforeDays,uEstimatedAfter=uDaily*uMissingAfterDays;
+ let hasU=u!==null,valid=total!==null&&r!==null&&total>=0&&r>=0&&(!hasU||u>=0)&&periodDays>0&&(!rMeasured||rDays>0)&&(!uMeasured||uDays>0);
  let gap=valid?total-r-(hasU?u:0):0;
  let ar=valid?(hasU?r+gap/2:r):0,au=valid?(hasU?u+gap/2:total-r):0;
  const amount=Number($('elecAmount').value)||0,sum=ar+au;
@@ -225,7 +232,7 @@ function calc(){
  let rp=Math.max(0,rdcBase+rdcAdjustment/waterDays),up=Math.max(0,upBase+upAdjustment/waterDays);
  let peopleTotal=rp+up,wa=Number($('waterAmount').value)||0;
  let wr=peopleTotal?Math.round(wa*rp/peopleTotal):0,wu=peopleTotal?wa-wr:0;
- return{total,r,u,hasU,gap,ar,au,er,eu,rdcCount:rp,upCount:up,peopleTotal,waterDays,rdcAdjustment,upAdjustment,wa,wr,wu,valid};
+ return{total,r,u,rMeasured,uMeasured,rDays,uDays,periodDays,rEstimated,uEstimated,uMissingBeforeDays,uMissingAfterDays,uEstimatedBefore,uEstimatedAfter,periodFrom,periodTo,rFrom,rTo,uFrom,uTo,hasU,gap,ar,au,er,eu,rdcCount:rp,upCount:up,peopleTotal,waterDays,rdcAdjustment,upAdjustment,wa,wr,wu,valid};
 }
 function preview(){
  renderEvents();
@@ -233,14 +240,15 @@ function preview(){
  const amount=Number($('elecAmount').value)||0,waterAmount=Number($('waterAmount').value)||0;
  const gapWarn=c.valid&&c.gap<-.001?'<div class="error-note">Attention : la somme des sous-compteurs dépasse la consommation générale. Vérifiez les index.</div>':'';
  const elecMode=c.hasU?'Écart partagé à 50/50 car les deux sous-compteurs sont relevés.':'Sous-compteur du 1er étage absent : son solde est calculé par différence, sans partager l’écart.';
+ const estimatedLine=c.uMissingBeforeDays>0?'<br><b>1er étage — estimation du début de période :</b> '+fmt(c.uEstimatedBefore)+' kWh sur '+c.uMissingBeforeDays+' jours ('+dateFmt(c.periodFrom)+' au '+dateFmt(c.uFrom)+').':'';
  $('elecPreview').innerHTML=c.valid?`
  <div class="calc-grid">
  <div class="calc-box"><span>JIRAMA — index général</span><strong>${fmt(mainOld)} → ${fmt(mainNew)}</strong><small>${fmt(c.total)} kWh consommés</small></div>
- <div class="calc-box"><span>Sous-compteur RDC</span><strong>${fmt(rOld)} → ${fmt(rNew)}</strong><small>${fmt(c.r)} kWh mesurés</small></div>
- <div class="calc-box"><span>Sous-compteur 1er étage</span><strong>${c.hasU?fmt(uOld)+' → '+fmt(uNew):'Non relevé'}</strong><small>${c.hasU?fmt(c.u)+' kWh mesurés':'En attente du relevé'}</small></div>
+ <div class="calc-box"><span>Sous-compteur RDC</span><strong>${fmt(rOld)} → ${fmt(rNew)}</strong><small>${fmt(c.rMeasured)} kWh sur ${c.rDays} jours${c.rEstimated?' · relevé décalé':''}</small></div>
+ <div class="calc-box"><span>Sous-compteur 1er étage</span><strong>${c.hasU?fmt(uOld)+' → '+fmt(uNew):'Non relevé'}</strong><small>${c.hasU?fmt(c.uMeasured)+' kWh sur '+c.uDays+' jours'+(c.uEstimated?' · relevé décalé':''):'En attente du relevé'}</small></div>
  </div>
  <div class="calc-detail"><b>Calcul de l'écart :</b> ${fmt(c.total)} − ${fmt(c.r)} ${c.hasU?'− '+fmt(c.u):''} = <b>${fmt(c.gap)} kWh</b>.<br><b>${elecMode}</b><br>
- Consommation retenue RDC : ${fmt(c.ar)} kWh · Consommation retenue 1er étage : ${fmt(c.au)} kWh.<br>
+ Consommation retenue RDC : ${fmt(c.ar)} kWh · Consommation retenue 1er étage : ${fmt(c.au)} kWh.${estimatedLine}<br>${c.rEstimated||c.uEstimated?'<span class="estimate-note">⚠ Une partie de la consommation est estimée par extrapolation de la moyenne journalière du sous-compteur. Ce n’est pas un index réel.</span><br>':''}
  <b>Calcul du montant :</b> Facture ${money(amount)} × consommation attribuée ÷ ${fmt(c.total)} kWh.</div>
  <div class="calc-grid">
  <div class="calc-box"><span>À payer — RDC</span><strong>${money(c.er)}</strong><small>${fmt(c.ar)} ÷ ${fmt(c.total)} × ${money(amount)}</small></div>
@@ -261,7 +269,9 @@ function preview(){
  <b>Règle de trois — RDC :</b> ${money(waterAmount)} × ${fmt(c.rdcCount,3)} ÷ ${fmt(wt,3)} = <b>${money(c.wr)}</b>.<br>
  <b>Règle de trois — 1er étage :</b> ${money(waterAmount)} × ${fmt(c.upCount,3)} ÷ ${fmt(wt,3)} = <b>${money(c.wu)}</b>.</div>`;
 }
-['mainOld','mainNew','rdcOld','rdcNew','upOld','upNew','elecAmount','waterAmount','elecDateFrom','elecDateTo','waterDateFrom','waterDateTo','rdcPeople','upPeople'].forEach(id=>$(id).addEventListener('input',preview));
+['mainOld','mainNew','rdcOld','rdcNew','upOld','upNew','elecAmount','waterAmount','elecDateFrom','elecDateTo','rdcReadFrom','rdcReadTo','upReadFrom','upReadTo','waterDateFrom','waterDateTo','rdcPeople','upPeople'].forEach(id=>$(id).addEventListener('input',preview));
+['rdcReadFrom','rdcReadTo','upReadFrom','upReadTo'].forEach(id=>$(id).addEventListener('change',()=>$(id).dataset.manual='1'));
+['elecDateFrom','elecDateTo'].forEach((id,i)=>$(id).addEventListener('change',()=>{const targets=i===0?['rdcReadFrom','upReadFrom']:['rdcReadTo','upReadTo'];targets.forEach(t=>{if(!$(t).dataset.manual)$(t).value=$(id).value;});preview();}));
 function getPeriodData(){
  const requiredIds=['periodName','elecAmount','elecDateFrom','elecDateTo','elecInvoiceRef','waterDateFrom','waterDateTo','waterInvoiceRef','rdcPeople','upPeople','mainOld','mainNew','rdcOld','rdcNew'];
  const missing=requiredIds.filter(id=>!$(id));
@@ -272,7 +282,7 @@ function getPeriodData(){
  for(const [a,b,label] of [['elecDateFrom','elecDateTo','électricité'],['waterDateFrom','waterDateTo','eau']])if(!$(a).value||!$(b).value||$(b).value<$(a).value)throw Error('Les dates de facturation '+label+' sont invalides.');
  const old=editingId?db.periods.find(x=>x.id===editingId):null;
  return{id:editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())),name:$('periodName').value.trim(),
- elec:{from:$('elecDateFrom').value,to:$('elecDateTo').value,invoiceRef:$('elecInvoiceRef').value.trim(),amount:Number($('elecAmount').value)||0,mainOld:num('mainOld'),mainNew:num('mainNew'),total:c.total,rdcOld:num('rdcOld'),rdcNew:num('rdcNew'),rdc:c.r,upOld:num('upOld'),upNew:num('upNew'),up:c.u,gap:c.gap,hasUpReading:c.hasU,allocRdc:c.ar,allocUp:c.au,payRdc:c.er,payUp:c.eu,refRdc:old?.elec.refRdc||'',refUp:old?.elec.refUp||''},
+ elec:{from:$('elecDateFrom').value,to:$('elecDateTo').value,invoiceRef:$('elecInvoiceRef').value.trim(),amount:Number($('elecAmount').value)||0,mainOld:num('mainOld'),mainNew:num('mainNew'),total:c.total,rdcOld:num('rdcOld'),rdcNew:num('rdcNew'),rdc:c.r,rdcMeasured:c.rMeasured,rdcReadFrom:c.rFrom,rdcReadTo:c.rTo,rdcReadDays:c.rDays,rdcEstimated:c.rEstimated,upOld:num('upOld'),upNew:num('upNew'),up:c.u,upMeasured:c.uMeasured,upReadFrom:c.uFrom,upReadTo:c.uTo,upReadDays:c.uDays,upEstimated:c.uEstimated,gap:c.gap,hasUpReading:c.hasU,periodDays:c.periodDays,allocRdc:c.ar,allocUp:c.au,payRdc:c.er,payUp:c.eu,refRdc:old?.elec.refRdc||'',refUp:old?.elec.refUp||''},
  water:{from:$('waterDateFrom').value,to:$('waterDateTo').value,invoiceRef:$('waterInvoiceRef').value.trim(),amount:c.wa,rdcPeople:Number($('rdcPeople').value)||0,upPeople:Number($('upPeople').value)||0,rdcCount:c.rdcCount,upCount:c.upCount,peopleTotal:c.peopleTotal,waterDays:c.waterDays,rdcAdjustment:c.rdcAdjustment,upAdjustment:c.upAdjustment,events:JSON.parse(JSON.stringify(temporaryEvents)),payRdc:c.wr,payUp:c.wu,refRdc:old?.water.refRdc||'',refUp:old?.water.refUp||''},created:old?.created||new Date().toISOString()};
 }
 function resetEditor(){editingId=null;$('savePeriod').textContent='Enregistrer la période';}
@@ -287,6 +297,7 @@ function startNewPeriod(){
  $('elecDateFrom').value=last?.elec?.to||'';
  $('waterDateFrom').value=last?.water?.to||'';
  $('elecDateTo').value='';$('waterDateTo').value='';
+ ['rdcReadFrom','rdcReadTo','upReadFrom','upReadTo'].forEach(id=>{ $(id).value=''; delete $(id).dataset.manual; });
  $('rdcPeople').value=last?.water?.rdcPeople??6;
  $('upPeople').value=last?.water?.upPeople??4;
  preview();
@@ -314,17 +325,17 @@ function renderDashboard(){
  $('kElec').textContent=showE?fmt(sum(x=>Number(x.elec.total)||0),0)+' kWh':'—';$('kElecFoot').textContent=showE?rows.length+' période(s) · consommation cumulée':'Filtre eau uniquement';
  $('kWater').textContent=showW?money(sum(x=>Number(x.water.amount)||0)):'—';$('kWaterFoot').textContent=showW?rows.length+' période(s) · factures cumulées':'Filtre électricité uniquement';
  $('kTotal').textContent=money(sum(x=>(showE?Number(x.elec.amount)||0:0)+(showW?Number(x.water.amount)||0:0)));
- const valid=rows.filter(x=>Number(x.elec.total)>0),avg=k=>valid.length?valid.reduce((n,x)=>n+Number((x.elec[k]??(k==='allocRdc'?x.elec.rdc:x.elec.up))||0),0)/valid.length:0;
- $('avgRdc').textContent=valid.length&&showE?fmt(avg('allocRdc'),1)+' kWh':'—';$('avgUp').textContent=valid.length&&showE?fmt(avg('allocUp'),1)+' kWh':'—';$('avgRdcFoot').textContent=valid.length+' période(s)';$('avgUpFoot').textContent=valid.length+' période(s)';
+ const valid=rows.filter(x=>Number(x.elec.total)>0),periodDays=x=>Math.max(1,Number(x.elec.periodDays)||daysBetween(x.elec.from||x.elec.to,x.elec.to||x.elec.from)||1),daily=k=>{const days=valid.reduce((n,x)=>n+periodDays(x),0);return days?valid.reduce((n,x)=>n+Number((x.elec[k]??(k==='allocRdc'?x.elec.rdc:x.elec.up))||0),0)/days:0;};
+ $('avgRdc').textContent=valid.length&&showE?fmt(daily('allocRdc'),2)+' kWh/j':'—';$('avgUp').textContent=valid.length&&showE?fmt(daily('allocUp'),2)+' kWh/j':'—';$('avgRdcFoot').textContent=valid.length+' période(s) · moyenne pondérée par les jours';$('avgUpFoot').textContent=valid.length+' période(s) · moyenne pondérée par les jours';
  let refs=0,all=0;rows.forEach(x=>['Rdc','Up'].forEach(side=>['elec','water'].forEach(k=>{if((k==='elec'&&showE)||(k==='water'&&showW)){all++;if(x[k]['ref'+side])refs++}})));$('kPaid').textContent=refs+' / '+all;
  $('lastSplit').innerHTML=p?`<div class="period-card"><div><h3>${esc(p.name)}</h3><p>Électricité : ${dateFmt(p.elec.from)} — ${dateFmt(p.elec.to)}<br>Eau : ${dateFmt(p.water.from)} — ${dateFmt(p.water.to)}</p></div><span class="pill">${money((showE?p.elec.amount:0)+(showW?p.water.amount:0))}</span></div><div style="margin-top:16px">${splitRow(db.settings.rdc,(showE?tenantAmounts(p,'Rdc').elec:0)+(showW?tenantAmounts(p,'Rdc').water:0),(showE?p.elec.amount:0)+(showW?p.water.amount:0),'#4263eb')}${splitRow(db.settings.up,(showE?tenantAmounts(p,'Up').elec:0)+(showW?tenantAmounts(p,'Up').water:0),(showE?p.elec.amount:0)+(showW?p.water.amount:0),'#13a8a8')}</div>`:'<div class="empty"><b>Aucune donnée</b>Aucune période ne correspond aux filtres.</div>';
- $('recentTable').innerHTML=tableHTML(rows.slice(0,5),false);drawChart(rows);
+ $('recentTable').innerHTML=tableHTML(rows.slice(0,5),false);drawChart(rows);drawConsumptionChart(rows);
 }
 
 function splitRow(name,val,total,color){let pct=total?val/total*100:0;return`<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${esc(name)}</b><b>${money(val)}</b></div><div class="barline"><i style="width:${pct}%;background:${color}"></i></div><div class="muted" style="font-size:10px;margin-top:3px">${pct.toFixed(1)} % du total</div></div>`}
 function tableHTML(list,withActions=true){
  if(!list.length)return'<div class="empty"><b>Aucune période enregistrée</b>Les périodes sauvegardées apparaîtront ici.</div>';
- return`<table><thead><tr><th>Période / factures JIRAMA</th><th>Consommation attribuée</th><th class="right">Électricité répartie</th><th class="right">Eau répartie</th><th class="right">Total par logement</th>${withActions?'<th>Actions</th>':''}</tr></thead><tbody>${list.map(p=>{const r=tenantAmounts(p,'Rdc'),u=tenantAmounts(p,'Up');return`<tr><td><b>${esc(p.name)}</b><br><span class="muted">Électricité : ${esc(p.elec.invoiceRef||'—')} · ${dateFmt(p.elec.from)} – ${dateFmt(p.elec.to)}<br>Eau : ${esc(p.water.invoiceRef||'—')} · ${dateFmt(p.water.from)} – ${dateFmt(p.water.to)}</span></td><td>RDC : ${fmt(p.elec.allocRdc??p.elec.rdc)} kWh<br>Étage : ${fmt(p.elec.allocUp??p.elec.up)} kWh</td><td class="right">RDC ${money(r.elec)}<br>Étage ${money(u.elec)}<br><b>${money(p.elec.amount)}</b></td><td class="right">RDC ${money(r.water)}<br>Étage ${money(u.water)}<br><b>${money(p.water.amount)}</b></td><td class="right">RDC ${money(r.total)}<br>Étage ${money(u.total)}<br><b>${money(r.total+u.total)}</b></td>${withActions?`<td><button class="btn small" onclick="editPeriod('${p.id}')">Modifier</button> <button class="btn small" onclick="editPayments('${p.id}')">Paiements</button> <button class="btn small" onclick="selectShare('${p.id}')">Décompte</button> <button class="btn small danger" onclick="deletePeriod('${p.id}')">Supprimer</button></td>`:''}</tr>`}).join('')}</tbody></table>`;
+ return`<table><thead><tr><th>Période / factures JIRAMA</th><th>Consommation attribuée et moyenne journalière</th><th class="right">Électricité répartie</th><th class="right">Eau répartie</th><th class="right">Total par logement</th>${withActions?'<th>Actions</th>':''}</tr></thead><tbody>${list.map(p=>{const r=tenantAmounts(p,'Rdc'),u=tenantAmounts(p,'Up');return`<tr><td><b>${esc(p.name)}</b><br><span class="muted">Électricité : ${esc(p.elec.invoiceRef||'—')} · ${dateFmt(p.elec.from)} – ${dateFmt(p.elec.to)}<br>Eau : ${esc(p.water.invoiceRef||'—')} · ${dateFmt(p.water.from)} – ${dateFmt(p.water.to)}</span></td><td>RDC : ${fmt(p.elec.allocRdc??p.elec.rdc)} kWh · ${fmt((Number(p.elec.allocRdc??p.elec.rdc)||0)/Math.max(1,Number(p.elec.periodDays)||daysBetween(p.elec.from,p.elec.to)||1),2)} kWh/j<br>Étage : ${fmt(p.elec.allocUp??p.elec.up)} kWh · ${fmt((Number(p.elec.allocUp??p.elec.up)||0)/Math.max(1,Number(p.elec.periodDays)||daysBetween(p.elec.from,p.elec.to)||1),2)} kWh/j${p.elec.rdcEstimated||p.elec.upEstimated?'<br><span class="estimate-note">Estimation : relevé décalé</span>':''}</td><td class="right">RDC ${money(r.elec)}<br>Étage ${money(u.elec)}<br><b>${money(p.elec.amount)}</b></td><td class="right">RDC ${money(r.water)}<br>Étage ${money(u.water)}<br><b>${money(p.water.amount)}</b></td><td class="right">RDC ${money(r.total)}<br>Étage ${money(u.total)}<br><b>${money(r.total+u.total)}</b></td>${withActions?`<td><button class="btn small" onclick="editPeriod('${p.id}')">Modifier</button> <button class="btn small" onclick="editPayments('${p.id}')">Paiements</button> <button class="btn small" onclick="selectShare('${p.id}')">Décompte</button> <button class="btn small danger" onclick="deletePeriod('${p.id}')">Supprimer</button></td>`:''}</tr>`}).join('')}</tbody></table>`;
 }
 function renderHistory(){
  const q=($('historySearch')?.value||'').trim().toLocaleLowerCase('fr'),type=$('historyType')?.value||'all';
@@ -353,6 +364,8 @@ window.editPeriod=id=>{
  $('periodName').value=p.name||'';
  $('elecAmount').value=p.elec.amount||0;$('elecInvoiceRef').value=p.elec.invoiceRef||'';
  $('elecDateFrom').value=p.elec.from||p.from||'';$('elecDateTo').value=p.elec.to||p.to||'';
+ $('rdcReadFrom').value=p.elec.rdcReadFrom||p.elec.from||p.from||'';$('rdcReadTo').value=p.elec.rdcReadTo||p.elec.to||p.to||'';$('upReadFrom').value=p.elec.upReadFrom||p.elec.from||p.from||'';$('upReadTo').value=p.elec.upReadTo||p.elec.to||p.to||'';
+ ['rdcReadFrom','rdcReadTo','upReadFrom','upReadTo'].forEach(id=>$(id).dataset.manual='1');
  $('mainOld').value=p.elec.mainOld??'';$('mainNew').value=p.elec.mainNew??'';
  $('rdcOld').value=p.elec.rdcOld??'';$('rdcNew').value=p.elec.rdcNew??'';
  $('upOld').value=p.elec.upOld??'';$('upNew').value=p.elec.upNew??'';
@@ -366,6 +379,7 @@ window.deletePeriod=id=>{if(confirm('Supprimer définitivement cette période et
 window.editPayments=id=>{let p=db.periods.find(x=>x.id===id);if(!p)return;let a=prompt('Référence de paiement ÉLECTRICITÉ — '+db.settings.rdc,p.elec.refRdc||'');if(a===null)return;let b=prompt('Référence de paiement ÉLECTRICITÉ — '+db.settings.up,p.elec.refUp||'');if(b===null)return;let c=prompt('Référence de paiement EAU — '+db.settings.rdc,p.water.refRdc||'');if(c===null)return;let d=prompt('Référence de paiement EAU — '+db.settings.up,p.water.refUp||'');if(d===null)return;p.elec.refRdc=a.trim();p.elec.refUp=b.trim();p.water.refRdc=c.trim();p.water.refUp=d.trim();persist();renderHistory();renderDashboard();toast('Références enregistrées.')};
 window.selectShare=id=>{showPage('share');$('sharePeriod').value=id;makeShare()};
 function drawChart(sourcePeriods=db.periods){let c=$('historyChart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let arr=sourcePeriods.slice(0,8).reverse();if(!arr.length){ctx.fillStyle='#8491a5';ctx.font='13px sans-serif';ctx.fillText('Les données apparaîtront après la première période.',10,35);return}let max=Math.max(1,...arr.flatMap(p=>[tenantTotals(p,'Rdc'),tenantTotals(p,'Up')]));let pad={l:42,r:12,t:12,b:32},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.strokeStyle='#e8edf4';ctx.fillStyle='#8491a5';ctx.font='10px sans-serif';for(let i=0;i<=4;i++){let y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(Math.round(max*(1-i/4)/1000)+'k',3,y+3)}let step=cw/arr.length,bw=Math.min(24,step*.25);arr.forEach((p,i)=>{let x=pad.l+step*i+step/2;let vals=[tenantTotals(p,'Rdc'),tenantTotals(p,'Up')];vals.forEach((v,j)=>{let bh=v/max*ch;ctx.fillStyle=j?'#13a8a8':'#4263eb';ctx.fillRect(x+(j?2:-bw-2),pad.t+ch-bh,bw,bh)});ctx.fillStyle='#718096';ctx.textAlign='center';ctx.fillText(p.name.slice(0,9),x,pad.t+ch+18)});ctx.textAlign='left'}
+function drawConsumptionChart(sourcePeriods=db.periods){const c=$('consumptionChart');if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const arr=sourcePeriods.slice(0,10).reverse();if(!arr.length){ctx.fillStyle='#8491a5';ctx.font='13px sans-serif';ctx.fillText('Les consommations apparaîtront après la première période.',10,35);return;}const vals=arr.flatMap(p=>[Number(p.elec.allocRdc??p.elec.rdc)||0,Number(p.elec.allocUp??p.elec.up)||0]),max=Math.max(1,...vals),pad={l:42,r:10,t:12,b:34},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.strokeStyle='#e8edf4';ctx.fillStyle='#8491a5';ctx.font='10px sans-serif';for(let i=0;i<=4;i++){const y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(fmt(max*(1-i/4),0),3,y+3);}const step=cw/arr.length,bw=Math.min(25,step*.25);arr.forEach((p,i)=>{const x=pad.l+step*i+step/2;[Number(p.elec.allocRdc??p.elec.rdc)||0,Number(p.elec.allocUp??p.elec.up)||0].forEach((v,j)=>{const bh=v/max*ch;ctx.fillStyle=j?'#13a8a8':'#4263eb';ctx.fillRect(x+(j?2:-bw-2),pad.t+ch-bh,bw,bh);});ctx.fillStyle='#718096';ctx.textAlign='center';ctx.fillText(String(p.name||'').slice(0,9),x,pad.t+ch+18);});ctx.textAlign='left';}
 function fillShare(){let sel=$('sharePeriod'),old=sel.value;sel.innerHTML=db.periods.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(db.periods.some(p=>p.id===old))sel.value=old;else if(db.periods[0])sel.value=db.periods[0].id}
 function shareMarkup(p,refs){
  let r=db.settings.rdc,u=db.settings.up,e=p.elec,w=p.water;
@@ -437,7 +451,7 @@ $('saveSettings').onclick=()=>{db.settings.rdc=$('nameRdc').value.trim()||'RDC';
 $('exportJson').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reparti-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
 async function saveBackupToFolder(){
  const stamp=new Date().toISOString().replace(/[:.]/g,'-'),filename='Reparti-backup-'+stamp+'.json';
- const payload=JSON.stringify({app:'Reparti',version:'1.6.4',exportedAt:new Date().toISOString(),periods:db.periods,settings:db.settings},null,2);
+ const payload=JSON.stringify({app:'Reparti',version:'1.6.5',exportedAt:new Date().toISOString(),periods:db.periods,settings:db.settings},null,2);
  try{
   if(!window.showDirectoryPicker)throw new Error('UNSUPPORTED');
   const root=await window.showDirectoryPicker({mode:'readwrite'});
