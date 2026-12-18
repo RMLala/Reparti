@@ -217,6 +217,7 @@ function calc(){
  let r=rMeasured!==null&&rDays>0&&periodDays>0?rMeasured/rDays*periodDays:rMeasured;
  let u=uMeasured!==null&&uDays>0&&periodDays>0?uMeasured/uDays*periodDays:uMeasured;
  const rEstimated=rMeasured!==null&&(rFrom!==periodFrom||rTo!==periodTo),uEstimated=uMeasured!==null&&(uFrom!==periodFrom||uTo!==periodTo);
+ const uMissingBeforeDays=uMeasured!==null&&uFrom>periodFrom?daysBetween(periodFrom,uFrom):0,uMissingAfterDays=uMeasured!==null&&uTo<periodTo?daysBetween(uTo,periodTo):0,uDaily=uMeasured!==null&&uDays>0?uMeasured/uDays:0,uEstimatedBefore=uDaily*uMissingBeforeDays,uEstimatedAfter=uDaily*uMissingAfterDays;
  let hasU=u!==null,valid=total!==null&&r!==null&&total>=0&&r>=0&&(!hasU||u>=0)&&periodDays>0&&(!rMeasured||rDays>0)&&(!uMeasured||uDays>0);
  let gap=valid?total-r-(hasU?u:0):0;
  let ar=valid?(hasU?r+gap/2:r):0,au=valid?(hasU?u+gap/2:total-r):0;
@@ -231,7 +232,7 @@ function calc(){
  let rp=Math.max(0,rdcBase+rdcAdjustment/waterDays),up=Math.max(0,upBase+upAdjustment/waterDays);
  let peopleTotal=rp+up,wa=Number($('waterAmount').value)||0;
  let wr=peopleTotal?Math.round(wa*rp/peopleTotal):0,wu=peopleTotal?wa-wr:0;
- return{total,r,u,rMeasured,uMeasured,rDays,uDays,periodDays,rEstimated,uEstimated,rFrom,rTo,uFrom,uTo,hasU,gap,ar,au,er,eu,rdcCount:rp,upCount:up,peopleTotal,waterDays,rdcAdjustment,upAdjustment,wa,wr,wu,valid};
+ return{total,r,u,rMeasured,uMeasured,rDays,uDays,periodDays,rEstimated,uEstimated,uMissingBeforeDays,uMissingAfterDays,uEstimatedBefore,uEstimatedAfter,periodFrom,periodTo,rFrom,rTo,uFrom,uTo,hasU,gap,ar,au,er,eu,rdcCount:rp,upCount:up,peopleTotal,waterDays,rdcAdjustment,upAdjustment,wa,wr,wu,valid};
 }
 function preview(){
  renderEvents();
@@ -239,6 +240,7 @@ function preview(){
  const amount=Number($('elecAmount').value)||0,waterAmount=Number($('waterAmount').value)||0;
  const gapWarn=c.valid&&c.gap<-.001?'<div class="error-note">Attention : la somme des sous-compteurs dépasse la consommation générale. Vérifiez les index.</div>':'';
  const elecMode=c.hasU?'Écart partagé à 50/50 car les deux sous-compteurs sont relevés.':'Sous-compteur du 1er étage absent : son solde est calculé par différence, sans partager l’écart.';
+ const estimatedLine=c.uMissingBeforeDays>0?'<br><b>1er étage — estimation du début de période :</b> '+fmt(c.uEstimatedBefore)+' kWh sur '+c.uMissingBeforeDays+' jours ('+dateFmt(c.periodFrom)+' au '+dateFmt(c.uFrom)+').':'';
  $('elecPreview').innerHTML=c.valid?`
  <div class="calc-grid">
  <div class="calc-box"><span>JIRAMA — index général</span><strong>${fmt(mainOld)} → ${fmt(mainNew)}</strong><small>${fmt(c.total)} kWh consommés</small></div>
@@ -246,7 +248,7 @@ function preview(){
  <div class="calc-box"><span>Sous-compteur 1er étage</span><strong>${c.hasU?fmt(uOld)+' → '+fmt(uNew):'Non relevé'}</strong><small>${c.hasU?fmt(c.uMeasured)+' kWh sur '+c.uDays+' jours'+(c.uEstimated?' · relevé décalé':''):'En attente du relevé'}</small></div>
  </div>
  <div class="calc-detail"><b>Calcul de l'écart :</b> ${fmt(c.total)} − ${fmt(c.r)} ${c.hasU?'− '+fmt(c.u):''} = <b>${fmt(c.gap)} kWh</b>.<br><b>${elecMode}</b><br>
- Consommation retenue RDC : ${fmt(c.ar)} kWh · Consommation retenue 1er étage : ${fmt(c.au)} kWh.<br>${c.rEstimated||c.uEstimated?'<span class="estimate-note">⚠ Une partie de la consommation est estimée par extrapolation de la moyenne journalière du sous-compteur. Ce n’est pas un index réel.</span><br>':''}
+ Consommation retenue RDC : ${fmt(c.ar)} kWh · Consommation retenue 1er étage : ${fmt(c.au)} kWh.${estimatedLine}<br>${c.rEstimated||c.uEstimated?'<span class="estimate-note">⚠ Une partie de la consommation est estimée par extrapolation de la moyenne journalière du sous-compteur. Ce n’est pas un index réel.</span><br>':''}
  <b>Calcul du montant :</b> Facture ${money(amount)} × consommation attribuée ÷ ${fmt(c.total)} kWh.</div>
  <div class="calc-grid">
  <div class="calc-box"><span>À payer — RDC</span><strong>${money(c.er)}</strong><small>${fmt(c.ar)} ÷ ${fmt(c.total)} × ${money(amount)}</small></div>
